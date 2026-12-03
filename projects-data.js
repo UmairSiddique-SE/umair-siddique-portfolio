@@ -182,27 +182,27 @@ console.log('Building resilient software architectures that solve real problems.
       ]
     },
     {
-      id: "edusphere",
-      title: "EduSphere - Multi-School SaaS Platform",
+      id: "schoolos",
+      title: "SchoolOS - School Management System",
       category: "web",
       categories: ["all", "web", "fullstack"],
-      categoryLabel: "Enterprise SaaS Architecture",
-      status: "inprogress",
-      statusLabel: "Active Development",
+      categoryLabel: "Multi-School ERP & SaaS",
+      status: "live",
+      statusLabel: "Live on Vercel",
       featured: true,
-      tagline: "Multi-tenant school management software with Role-Based Access Control (RBAC), academic modules, and subscription billing.",
-      description: "An enterprise-grade multi-school SaaS platform currently in active development. Designed with a modular architecture using React, TypeScript, NestJS, and PostgreSQL via Prisma ORM. Encompasses multi-tenant onboarding, hierarchical role permissions (Super Admin, School Admin, Teacher, Student), automated attendance tracking, fee management, examination grading, and scheduling.",
-      technologies: ["React", "TypeScript", "NestJS", "PostgreSQL", "Prisma ORM", "Tailwind CSS"],
-      stats: { platform: "Enterprise Web SaaS", stage: "Core Modules & DB Schema", status: "Active Development" },
+      tagline: "A complete school management platform that brings school administration, academics, attendance, fees, and student records into one system.",
+      description: "SchoolOS is a web-based, multi-school ERP platform built to simplify day-to-day school operations. It includes a Super Admin platform for managing school applications and tenants, role-based access for school administrators, teachers, and students, and core academic and administrative workflows. Built with Next.js, TypeScript, NestJS, PostgreSQL, and Prisma.",
+      technologies: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Prisma ORM", "Tailwind CSS"],
+      stats: { platform: "Multi-School Web ERP", hosting: "Vercel", status: "Live" },
       imageGradient: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #1e1b4b 100%)",
       icon: "layers",
-      liveUrl: null,
+      liveUrl: "https://schoolos-pro.vercel.app/",
       githubUrl: "https://github.com/UmairSiddique-SE/School-Project",
       highlights: [
-        "Multi-tenant SaaS architecture supporting isolated school organizations",
-        "Fine-grained Role-Based Access Control (RBAC) across multiple administrative tiers",
-        "Type-safe data modeling and declarative migrations using Prisma ORM and PostgreSQL",
-        "Modular backend implementation powered by NestJS dependency injection"
+        "Centralized Super Admin controls for school applications and platform management",
+        "Multi-tenant structure with role-based access for school administrators, teachers, and students",
+        "School operations covering student records, attendance, fees, and academic workflows",
+        "Modern full-stack architecture using Next.js, NestJS, PostgreSQL, and Prisma"
       ]
     }
   ],
