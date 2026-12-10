@@ -7,7 +7,7 @@
 const portfolioData = {
   developer: {
     name: "Umair Siddique",
-    title: "Innovative Systems Architect & Full-Stack Engineer",
+    title: "Software Engineering Student & Full-Stack Developer",
     education: "BS Software Engineering, UET Lahore (2025 - 2029)",
     availability: "Open for Software Engineering Roles & Freelance",
     location: "Lahore, Pakistan (Available Worldwide / Remote)",
@@ -49,13 +49,13 @@ const engineer: SoftwareEngineer = {
   featuredSystems: [
     'MeterPro Electricity Utility (Flutter + Cloud Sync)',
     'HisabPro Finance Web App (Flask + MongoDB + PWA)',
-    'EduSphere Multi-School SaaS (React + NestJS + Postgres)'
+    'SchoolOS Multi-School SaaS (Next.js + NestJS + Postgres)'
   ]
 };
 
 console.log('Building resilient software architectures that solve real problems.');`,
 
-    summary: "High-caliber Software Engineering student at UET Lahore with exceptional competence in designing resilient full-stack systems, type-safe API architectures, and scalable cloud solutions with algorithmic precision and clean code.",
+    summary: "Software Engineering student at UET Lahore building practical full-stack applications, backend APIs, and cloud-connected products. Interested in clean architecture, secure data handling, and reliable user experiences.",
 
     disciplines: [
       { name: "Data Structures & Algorithms", icon: "fa-solid fa-tree", desc: "Efficient algorithm design, complexity analysis, and problem-solving" },
@@ -186,7 +186,7 @@ console.log('Building resilient software architectures that solve real problems.
       categories: ["all", "web", "fullstack"],
       categoryLabel: "Multi-School ERP & SaaS",
       status: "live",
-      statusLabel: "Live on Vercel",
+      statusLabel: "Live on schoolos.click",
       featured: true,
       tagline: "A complete school management platform that brings school administration, academics, attendance, fees, and student records into one system.",
       description: "SchoolOS is a web-based, multi-school ERP platform built to simplify day-to-day school operations. It includes a Super Admin platform for managing school applications and tenants, role-based access for school administrators, teachers, and students, and core academic and administrative workflows. Built with Next.js, TypeScript, NestJS, PostgreSQL, and Prisma.",
@@ -194,7 +194,7 @@ console.log('Building resilient software architectures that solve real problems.
       stats: { platform: "Multi-School Web ERP", hosting: "Vercel", status: "Live" },
       imageGradient: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #1e1b4b 100%)",
       icon: "layers",
-      liveUrl: "https://schoolos-pro.vercel.app/",
+      liveUrl: "https://schoolos.click/",
       highlights: [
         "Centralized Super Admin controls for school applications and platform management",
         "Multi-tenant structure with role-based access for school administrators, teachers, and students",
