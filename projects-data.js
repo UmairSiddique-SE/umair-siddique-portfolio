@@ -149,7 +149,6 @@ console.log('Building resilient software architectures that solve real problems.
       imageGradient: "linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #1e1b4b 100%)",
       icon: "activity",
       liveUrl: "https://meterpro-official.web.app/",
-      githubUrl: "https://github.com/UmairSiddique-SE/MeterPro",
       highlights: [
         "Secure Firebase Authentication with custom 6-digit server-verified email OTP",
         "Real-time Cloud Firestore synchronization with offline persistence",
@@ -173,7 +172,6 @@ console.log('Building resilient software architectures that solve real problems.
       imageGradient: "linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #1e1b4b 100%)",
       icon: "shopping-bag",
       liveUrl: "https://hisabpro-app.vercel.app/",
-      githubUrl: "https://github.com/UmairSiddique-SE",
       highlights: [
         "Dynamic multi-category income and expense tracking with interactive analytics",
         "Automated financial PDF statement generation engine using ReportLab",
@@ -197,7 +195,6 @@ console.log('Building resilient software architectures that solve real problems.
       imageGradient: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #1e1b4b 100%)",
       icon: "layers",
       liveUrl: "https://schoolos-pro.vercel.app/",
-      githubUrl: "https://github.com/UmairSiddique-SE/School-Project",
       highlights: [
         "Centralized Super Admin controls for school applications and platform management",
         "Multi-tenant structure with role-based access for school administrators, teachers, and students",
@@ -221,7 +218,6 @@ console.log('Building resilient software architectures that solve real problems.
       imageGradient: "linear-gradient(135deg, #0f172a 0%, #2563eb 55%, #06b6d4 100%)",
       icon: "shopping-bag",
       liveUrl: "https://premium-laptop-store.vercel.app/",
-      githubUrl: "https://github.com/UmairSiddique-SE/premium-laptop",
       highlights: [
         "Responsive laptop storefront built with Next.js and React",
         "Modern product browsing interface styled with Tailwind CSS",
