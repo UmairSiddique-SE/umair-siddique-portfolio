@@ -2593,3 +2593,9 @@ h1,h2,h3,h4 { font-family:var(--font-display); text-wrap:balance; }
   .motion-ready .hero-content.active > *, .motion-ready .hero-photo-showcase.active .hero-photo-frame { animation:none !important; }
   .hero-photo-showcase { transform:none !important; }
 }
+
+/* Pointer-lit depth on project showcases */
+.project-card { position:relative; transform-style:preserve-3d; transition:transform .24s ease,border-color .3s ease,box-shadow .3s ease; }
+.project-card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; background:radial-gradient(circle at var(--card-pointer-x,50%) var(--card-pointer-y,50%),rgba(174,183,255,.13),transparent 46%); transition:opacity .25s ease; z-index:2; }
+.project-card:hover::after { opacity:1; }
+.project-card .project-banner,.project-card .project-content { transform:translateZ(8px); }
