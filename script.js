@@ -599,6 +599,13 @@ function initScrollObservers() {
 }
 
 function initScrollReveal() {
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll(
+      '.section-header, .project-card, .tech-layer-group, .cert-card, .principle-card, .focus-card, .contact-card, .contact-info-card, .contact-form-card, .metrics-grid, .hero-content, .hero-photo-showcase'
+    ).forEach(el => el.classList.add('active'));
+    return;
+  }
+
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -608,7 +615,7 @@ function initScrollReveal() {
     });
   }, {
     threshold: 0.08,
-    rootMargin: '0px 0px -20px 0px'
+    rootMargin: '0px 0px -36px 0px'
   });
 
   const targets = document.querySelectorAll(
@@ -616,9 +623,24 @@ function initScrollReveal() {
   );
 
   targets.forEach(el => {
-    if (!el.classList.contains('reveal')) {
-      el.classList.add('reveal');
+    if (el.dataset.revealReady === 'true') return;
+
+    el.classList.add('reveal');
+
+    // Cards alternate directions so they appear to enter from both sides.
+    const isCard = el.matches('.project-card, .cert-card, .focus-card, .tech-layer-group, .principle-card');
+    if (isCard) {
+      const siblings = Array.from(el.parentElement.children)
+        .filter(sibling => sibling.matches('.project-card, .cert-card, .focus-card, .tech-layer-group, .principle-card'));
+      const cardIndex = Math.max(0, siblings.indexOf(el));
+      const direction = cardIndex % 2 === 0 ? 'left' : 'right';
+      el.classList.add(direction === 'left' ? 'reveal-from-left' : 'reveal-from-right');
+      el.style.setProperty('--reveal-delay', `${Math.min(cardIndex % 4, 3) * 110}ms`);
+    } else {
+      el.classList.add('reveal-from-bottom');
     }
+
+    el.dataset.revealReady = 'true';
     revealObserver.observe(el);
   });
 }
