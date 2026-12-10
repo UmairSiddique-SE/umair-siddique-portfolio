@@ -383,12 +383,12 @@ function renderEngineeringPipeline() {
   `).join('');
 }
 
-/* --- Project Cover Artwork: use original assets from each project --- */
+/* --- Project Cover Artwork: original assets from the project repositories --- */
 function getProjectArtwork(project) {
   const covers = {
-    "meterpro-official": "https://raw.githubusercontent.com/UmairSiddique-SE/MeterPro/main/assets/images/logo.png",
+    "meterpro-official": "https://raw.githubusercontent.com/UmairSiddique-SE/MeterPro/main/public/assets/images/logo.png",
     "personal-expense-tracker": "https://hisabpro-app.vercel.app/static/logo.png",
-    "schoolos": "https://schoolos.click/images/hero-school.jpg",
+    "schoolos": "https://raw.githubusercontent.com/UmairSiddique-SE/School-Project/main/frontend/public/images/hero-school.jpg",
     "premium-laptop-store": "https://images.pexels.com/photos/6968164/pexels-photo-6968164.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=520"
   };
   return covers[project.id] || "";
