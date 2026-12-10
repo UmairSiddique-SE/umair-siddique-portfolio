@@ -442,7 +442,7 @@ function renderProjects(filterCategory = 'all') {
     return `
     <div class="project-card glass-card" data-project-id="${proj.id}">
       <div class="project-banner" style="background: ${proj.imageGradient}">
-        <img class="project-cover-image" src="${getProjectArtwork(proj)}" alt="${proj.title} project preview" loading="lazy">
+        <img class="project-cover-image ${["meterpro-official", "personal-expense-tracker"].includes(proj.id) ? "project-cover-logo" : ""}" src="${getProjectArtwork(proj)}" alt="${proj.title} project preview" loading="lazy">
         <div class="project-banner-overlay"></div>
         <div class="project-category-tag">${proj.categoryLabel}</div>
         <span class="project-status-badge ${proj.status}">
