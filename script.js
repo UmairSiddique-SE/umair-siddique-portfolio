@@ -385,13 +385,8 @@ function renderEngineeringPipeline() {
 
 /* --- Project Cover Artwork: original assets from the project repositories --- */
 function getProjectArtwork(project) {
-  const covers = {
-    "meterpro-official": "https://raw.githubusercontent.com/UmairSiddique-SE/MeterPro/main/assets/images/logo.png",
-    "personal-expense-tracker": "https://hisabpro-app.vercel.app/static/logo.png",
-    "schoolos": "https://raw.githubusercontent.com/UmairSiddique-SE/School-Project/main/frontend/public/og-image.svg",
-    "premium-laptop-store": "https://images.pexels.com/photos/6968164/pexels-photo-6968164.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=280&q=65"
-  };
-  return covers[project.id] || "";
+  // Project cards use lightweight CSS artwork instead of remote image requests.
+  return "";
 }
 
 /* --- Render Projects --- */
@@ -442,7 +437,7 @@ function renderProjects(filterCategory = 'all') {
     return `
     <div class="project-card glass-card" data-project-id="${proj.id}">
       <div class="project-banner" style="background: ${proj.imageGradient}">
-        <img class="project-cover-image ${["meterpro-official", "personal-expense-tracker"].includes(proj.id) ? "project-cover-logo" : ""}" src="${getProjectArtwork(proj)}" alt="${proj.title} project preview" loading="lazy">
+        <div class="project-artwork-mark" aria-hidden="true"><span>${proj.title.split(/\s+/).map(word => word[0]).join("").slice(0, 3)}</span></div>
         <div class="project-banner-overlay"></div>
         <div class="project-category-tag">${proj.categoryLabel}</div>
         <span class="project-status-badge ${proj.status}">
