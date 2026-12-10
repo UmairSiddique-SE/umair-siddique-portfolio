@@ -204,6 +204,30 @@ console.log('Building resilient software architectures that solve real problems.
         "School operations covering student records, attendance, fees, and academic workflows",
         "Modern full-stack architecture using Next.js, NestJS, PostgreSQL, and Prisma"
       ]
+    },
+    {
+      id: "premium-laptop-store",
+      title: "Premium Laptop Store",
+      category: "web",
+      categories: ["all", "web", "fullstack"],
+      categoryLabel: "Next.js E-Commerce",
+      status: "live",
+      statusLabel: "Live on Vercel",
+      featured: true,
+      tagline: "A modern laptop e-commerce storefront with product discovery and a polished shopping experience.",
+      description: "Premium Laptop Store is a responsive e-commerce storefront built with Next.js and Tailwind CSS. It presents laptop products in a clean shopping interface and is deployed on Vercel.",
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+      stats: { platform: "E-Commerce Web App", hosting: "Vercel", status: "Live" },
+      imageGradient: "linear-gradient(135deg, #0f172a 0%, #2563eb 55%, #06b6d4 100%)",
+      icon: "shopping-bag",
+      liveUrl: "https://premium-laptop-store.vercel.app/",
+      githubUrl: "https://github.com/UmairSiddique-SE/premium-laptop",
+      highlights: [
+        "Responsive laptop storefront built with Next.js and React",
+        "Modern product browsing interface styled with Tailwind CSS",
+        "Deployed and publicly accessible through Vercel",
+        "Source code maintained on GitHub"
+      ]
     }
   ],
 
