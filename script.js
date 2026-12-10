@@ -383,10 +383,14 @@ function renderEngineeringPipeline() {
   `).join('');
 }
 
-/* --- Project Cover Artwork: original assets from the project repositories --- */
-function getProjectArtwork(project) {
-  // Project cards use lightweight CSS artwork instead of remote image requests.
-  return "";
+/* --- Lightweight project identity marks (no external image requests) --- */
+function getProjectLogoIcon(project) {
+  const name = (project.title || "").toLowerCase();
+  if (name.includes("meter")) return "fa-solid fa-gauge-high";
+  if (name.includes("hisab")) return "fa-solid fa-calculator";
+  if (name.includes("school") || name.includes("edu")) return "fa-solid fa-graduation-cap";
+  if (name.includes("laptop")) return "fa-solid fa-laptop";
+  return "fa-solid fa-code";
 }
 
 /* --- Render Projects --- */
@@ -513,10 +517,7 @@ function setupProjectModal() {
 
     document.getElementById('modal-banner').style.background = proj.imageGradient;
     const modalCover = document.getElementById('modal-cover-image');
-    if (modalCover) {
-      modalCover.src = getProjectArtwork(proj);
-      modalCover.alt = `${proj.title} project preview`;
-    }
+    if (modalCover) modalCover.removeAttribute('src');
     document.getElementById('modal-title').textContent = proj.title;
     document.getElementById('modal-tagline').textContent = proj.tagline;
     document.getElementById('modal-desc').textContent = proj.description;
