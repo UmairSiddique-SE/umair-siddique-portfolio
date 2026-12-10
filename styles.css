@@ -1068,6 +1068,11 @@ body {
   display: block;
   transition: transform 0.55s ease;
 }
+.project-cover-logo {
+  object-fit: contain;
+  padding: 24px;
+  background: rgba(5, 13, 28, 0.72);
+}
 .project-card:hover .project-cover-image {
   transform: scale(1.045);
 }
