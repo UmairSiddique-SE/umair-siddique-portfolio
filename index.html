@@ -15,6 +15,7 @@
   <meta name="google-site-verification" content="D85c7FMYkuf61YkpDtafyVYobRPdB2hR4Cm24iEPKrg" />
   <meta name="msvalidate.01" content="E7CFC52A5F5787A7E368BCB856F7A97F" />
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#04060f">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Umair Siddique Portfolio">
@@ -43,7 +44,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261210-7">
+  <link rel="stylesheet" href="styles.css?v=20261211-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -97,7 +98,7 @@
       <div class="nav-actions">
         <!-- Theme Palette Switcher -->
         <div class="theme-picker">
-          <button class="theme-btn" id="theme-toggle-btn" aria-label="Switch Theme Palette">
+          <button class="theme-btn" id="theme-toggle-btn" aria-label="Switch Theme Palette" aria-haspopup="true" aria-controls="theme-dropdown-menu" aria-expanded="false">
             <div class="theme-swatch" id="current-theme-swatch"></div>
             <i class="fa-solid fa-palette"></i>
           </button>
@@ -115,7 +116,7 @@
           <i class="fa-solid fa-arrow-right"></i>
         </a>
 
-        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu" aria-controls="nav-menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -232,8 +233,8 @@
             <span class="metric-label">BS Software Engineering</span>
           </div>
           <div class="metric-item">
-            <span class="metric-num">3+</span>
-            <span class="metric-label">Featured Implementations</span>
+            <span class="metric-num">5</span>
+            <span class="metric-label">Featured Projects</span>
           </div>
           <div class="metric-item">
             <span class="metric-num">Full-Stack</span>
@@ -614,7 +615,7 @@
   </main>
 
   <!-- PROJECT DETAILS MODAL -->
-  <div class="modal-backdrop" id="project-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-backdrop" id="project-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title" aria-describedby="modal-tagline">
     <div class="modal-container" id="project-modal-container">
       <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Project Modal">
         <i class="fa-solid fa-xmark"></i>
@@ -681,8 +682,8 @@
   </footer>
 
   <!-- Core Scripts -->
-  <script src="projects-data.js?v=20261210-7"></script>
-  <script src="script.js?v=20261210-7"></script>
+  <script src="projects-data.js?v=20261211-1"></script>
+  <script src="script.js?v=20261211-1"></script>
 </body>
 
 </html>
