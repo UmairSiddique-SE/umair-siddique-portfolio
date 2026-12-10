@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Software Engineer & Full-Stack Developer</strong><br/>
-  Building modern web applications, SaaS platforms, backend APIs, and practical software solutions.
+  Building practical web applications, SaaS platforms, backend APIs, and cloud-connected products.
 </p>
 
 <p align="center">
@@ -14,9 +14,9 @@
 
 ## About
 
-I'm Umair Siddique, a Software Engineering student and Full-Stack Developer focused on building modern, practical software.
+I'm Umair Siddique, a Software Engineering student at the University of Engineering and Technology (UET), Lahore, and a Full-Stack Developer.
 
-My work spans frontend development, backend APIs, databases, authentication, cloud-connected applications, SaaS systems, and deployment.
+I build user-focused web and mobile applications, backend APIs, database-backed systems, and SaaS products. My work includes frontend engineering, authentication, data modeling, cloud services, and deployment.
 
 ## Tech Stack
 
@@ -25,12 +25,14 @@ My work spans frontend development, backend APIs, databases, authentication, clo
 - TypeScript
 - Python
 - Dart
+- C / C++
 - HTML
 - CSS
+- SQL
 
 ### Frontend & UI
 - React
-- React Router
+- Next.js
 - Vite
 - Tailwind CSS
 - Framer Motion
@@ -50,8 +52,9 @@ My work spans frontend development, backend APIs, databases, authentication, clo
 - Firebase Firestore
 
 ### Cloud & Services
-- Firebase
 - Vercel
+- Cloudflare Workers
+- Firebase
 - Neon
 - Cloudinary
 
@@ -65,26 +68,45 @@ My work spans frontend development, backend APIs, databases, authentication, clo
 
 ## Featured Projects
 
-### Electricity Utility App
+### MeterPro — Electricity Utility App
+
 A Flutter application for electricity meter and bill management, backed by Firebase services including authentication, OTP verification, Cloud Firestore, Cloud Functions, Google ML Kit, and camera capabilities.
 
 **Technology:** Dart, Flutter, Firebase Authentication, Cloud Firestore, Firebase Cloud Functions, Google ML Kit, Camera, Firebase Hosting
 
-[Live Demo](https://meterpro-official.web.app/) · [View Repository](https://github.com/UmairSiddique-SE/MeterPro)
+[Live Demo](https://meterpro-official.web.app/) · [Repository](https://github.com/UmairSiddique-SE/MeterPro)
 
-### Personal Finance Web App
-A production-focused personal finance tracker built with Flask, MongoDB, server-rendered HTML/CSS/JavaScript, and PDF reporting. It supports income and expense records, analytics, secure sessions, and financial statements.
+### HisabPro — Personal Finance Web App
 
-**Technology:** Python, Flask, MongoDB, HTML, CSS, JavaScript, ReportLab, Vercel
+A personal finance tracker built with Flask and MongoDB. It supports income and expense records, analytics, account authentication, PDF reporting, and PWA capabilities.
 
-[Live Demo](https://personal-expensive-tracker.vercel.app/) · [View Repository](https://github.com/UmairSiddique-SE/PersonaL-Expense-Tracker)
+**Technology:** Python, Flask, MongoDB, JavaScript, ReportLab, Vercel
 
-### EduSphere — In Progress
-A multi-school SaaS School Management System / ERP currently under active development. It is designed to manage school operations across students, parents, teachers and staff, academics, attendance, fees, homework, exams, results, timetables, notifications, reports, subscriptions, and Super Admin workflows.
+[Live Demo](https://hisabpro-app.vercel.app/) · [Repository](https://github.com/UmairSiddique-SE/HisabPro)
 
-**Technology:** React, TypeScript, Vite, React Router, Tailwind CSS, Framer Motion, Node.js, NestJS, PostgreSQL, Prisma, JWT
+### SchoolOS — Multi-School SaaS ERP
 
-[View Repository](https://github.com/UmairSiddique-SE/School-Project)
+A multi-tenant school management platform for school administration, student records, teachers, attendance, fees, academic workflows, and Super Admin operations.
+
+**Technology:** Next.js, TypeScript, NestJS, PostgreSQL, Prisma, Tailwind CSS
+
+[Live Website](https://schoolos.click/) · [Repository](https://github.com/UmairSiddique-SE/School-Project)
+
+### Umair Mobile — Smartphone E-Commerce Store
+
+A responsive smartphone storefront with product discovery, brand browsing, product spotlights, and a phone-finder experience.
+
+**Technology:** Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Drizzle ORM, Cloudflare Workers
+
+[Live Demo](https://app.umairmobile.workers.dev/)
+
+### Umair Laptop — Laptop & PC E-Commerce Store
+
+A computing and hardware storefront for browsing laptops, desktops, monitors, GPUs, and accessories, with product configuration and comparison features.
+
+**Technology:** Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Drizzle ORM, Vercel
+
+[Live Demo](https://umair-laptop.vercel.app/)
 
 ## Education
 
