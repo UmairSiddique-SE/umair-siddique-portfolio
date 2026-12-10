@@ -4,7 +4,7 @@
  * - Ambient Particle Canvas with Mouse Interactivity & Theme Sync
  * - Typewriter Text Animation
  * - Scroll-Triggered Counter & Progress Bar Animations
- * - Dynamic Theme Accent Switcher with LocalStorage Persistence
+ * - User-controlled Theme Accent Switcher with LocalStorage Persistence
  * - Custom Smooth Trailing Cursor
  * - Dynamic Rendering for About, Skills, Timeline, Services, Projects, Testimonials
  * - Project Details Modal System
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. Theme Switcher System & Automatic Color Cycle
+   1. Theme Switcher System
    ========================================================================== */
 function initThemeSwitcher() {
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
@@ -52,7 +52,8 @@ function initThemeSwitcher() {
 
   function setMenuOpen(isOpen) {
     if (!themeMenu || !themeToggleBtn) return;
-    themeMenu.classList.toggle('active', isOpen);
+    themeMenu.classList.toggle('open', isOpen);
+    themeMenu.setAttribute('aria-hidden', String(!isOpen));
     themeToggleBtn.setAttribute('aria-expanded', String(isOpen));
   }
 
@@ -62,7 +63,7 @@ function initThemeSwitcher() {
 
   themeToggleBtn.addEventListener('click', (event) => {
     event.stopPropagation();
-    setMenuOpen(!themeMenu.classList.contains('active'));
+    setMenuOpen(!themeMenu.classList.contains('open'));
   });
 
   document.addEventListener('click', (event) => {
