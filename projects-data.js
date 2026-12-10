@@ -203,6 +203,30 @@ console.log('Building resilient software architectures that solve real problems.
       ]
     },
     {
+      id: "umair-mobile",
+      title: "Umair Mobile - Smartphone E-Commerce Platform",
+      category: "web",
+      categories: ["all", "web", "fullstack"],
+      categoryLabel: "Next.js E-Commerce",
+      status: "live",
+      statusLabel: "Live on Cloudflare",
+      featured: true,
+      tagline: "A modern smartphone shopping platform with product discovery, brand browsing, comparison-focused experiences, and responsive storefront design.",
+      description: "Umair Mobile is a full-stack smartphone e-commerce platform built with Next.js 16, React, TypeScript, and Tailwind CSS. The storefront includes a searchable product catalogue, brand directory, interactive product spotlights, and a phone finder experience. Its data layer uses PostgreSQL with Drizzle ORM, and the application is deployed on Cloudflare Workers.",
+      technologies: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "Cloudflare Workers"],
+      stats: { platform: "Full-Stack E-Commerce Web App", database: "PostgreSQL + Drizzle ORM", hosting: "Cloudflare Workers", status: "Live" },
+      imageGradient: "linear-gradient(135deg, #365314 0%, #84a83d 48%, #172554 100%)",
+      icon: "shopping-bag",
+      liveUrl: "https://app.umairmobile.workers.dev/",
+      highlights: [
+        "Responsive smartphone storefront built with Next.js 16 and React 19",
+        "Product discovery with brand browsing, interactive spotlights, and a phone finder",
+        "PostgreSQL data layer managed with Drizzle ORM",
+        "Production deployment on Cloudflare Workers",
+        "Source code maintained in a private GitHub repository"
+      ]
+    },
+    {
       id: "premium-laptop-store",
       title: "Premium Laptop Store",
       category: "web",
