@@ -2599,3 +2599,67 @@ h1,h2,h3,h4 { font-family:var(--font-display); text-wrap:balance; }
 .project-card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; background:radial-gradient(circle at var(--card-pointer-x,50%) var(--card-pointer-y,50%),rgba(174,183,255,.13),transparent 46%); transition:opacity .25s ease; z-index:2; }
 .project-card:hover::after { opacity:1; }
 .project-card .project-banner,.project-card .project-content { transform:translateZ(8px); }
+
+
+/* Real CSS 3D object — a restrained floating engineering cube */
+.hero-cube {
+  position:absolute;
+  top:10%;
+  right:6%;
+  width:58px;
+  height:58px;
+  z-index:5;
+  perspective:520px;
+  pointer-events:none;
+  filter:drop-shadow(0 12px 24px rgba(116,130,240,.22));
+  animation:cubeDrift 6.5s ease-in-out infinite;
+}
+.hero-cube-inner {
+  position:relative;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  animation:cubeRotate 18s linear infinite;
+}
+.cube-face {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(191,199,255,.58);
+  background:linear-gradient(145deg,rgba(166,180,255,.3),rgba(85,99,160,.09));
+  color:#eef0ff;
+  font:600 .72rem var(--font-mono);
+  text-shadow:0 0 14px rgba(184,193,255,.8);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  box-shadow:inset 0 0 18px rgba(193,200,255,.12);
+  backface-visibility:visible;
+}
+.cube-front { transform:translateZ(29px); }
+.cube-back { transform:rotateY(180deg) translateZ(29px); }
+.cube-right { transform:rotateY(90deg) translateZ(29px); }
+.cube-left { transform:rotateY(-90deg) translateZ(29px); }
+.cube-top { transform:rotateX(90deg) translateZ(29px); }
+.cube-bottom { transform:rotateX(-90deg) translateZ(29px); }
+@keyframes cubeRotate {
+  from { transform:rotateX(-24deg) rotateY(0deg) rotateZ(0deg); }
+  to { transform:rotateX(336deg) rotateY(360deg) rotateZ(180deg); }
+}
+@keyframes cubeDrift {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -12px; }
+}
+@media (max-width:640px) {
+  .hero-cube { width:44px; height:44px; top:7%; right:2%; }
+  .cube-front { transform:translateZ(22px); }
+  .cube-back { transform:rotateY(180deg) translateZ(22px); }
+  .cube-right { transform:rotateY(90deg) translateZ(22px); }
+  .cube-left { transform:rotateY(-90deg) translateZ(22px); }
+  .cube-top { transform:rotateX(90deg) translateZ(22px); }
+  .cube-bottom { transform:rotateX(-90deg) translateZ(22px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-cube,.hero-cube-inner { animation:none !important; }
+}
