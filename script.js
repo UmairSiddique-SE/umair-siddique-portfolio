@@ -451,6 +451,7 @@ function renderProjects(filterCategory = 'all') {
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
           </a>
           <div class="project-links">
+            ${proj.githubUrl ? `<a class="btn-icon btn-sm" href="${proj.githubUrl}" target="_blank" rel="noopener noreferrer" title="View GitHub Repository" aria-label="View GitHub Repository"><i class="fa-brands fa-github"></i></a>` : ''}
             <button class="btn-icon btn-sm" data-open-modal="${proj.id}" title="Architecture Details" aria-label="View Project Details">
               <i class="fa-solid fa-circle-info"></i>
             </button>
@@ -534,6 +535,16 @@ function setupProjectModal() {
       liveLink.href = demoUrl;
       liveLink.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Live Demo</span>`;
       liveLink.style.display = 'inline-flex';
+    }
+
+    const githubLink = document.getElementById('modal-github-link');
+    if (githubLink) {
+      if (proj.githubUrl) {
+        githubLink.href = proj.githubUrl;
+        githubLink.style.display = 'inline-flex';
+      } else {
+        githubLink.style.display = 'none';
+      }
     }
 
     backdrop.classList.add('active');
