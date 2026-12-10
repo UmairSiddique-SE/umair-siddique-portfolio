@@ -1,0 +1,27 @@
+# Umair Siddique — Software Engineer
+
+> Official portfolio of Umair Siddique, a Software Engineering student at the University of Engineering and Technology, Lahore, Pakistan.
+
+## About
+Umair Siddique is a software engineer focused on building web applications, full-stack systems, SaaS products, and practical software solutions.
+
+## Portfolio
+- Website: https://umair-siddique.vercel.app/
+- GitHub: https://github.com/UmairSiddique-SE
+- LinkedIn: https://www.linkedin.com/in/umair-siddique-6029bb375/
+
+## Featured projects
+- SchoolOS: Multi-school ERP and SaaS platform for school administration, teachers, students, parents, and accounting workflows.
+- HisabPro: Personal finance and expense-tracking application.
+- Umair Mobile: Mobile-device showcase and information website.
+- Umair Laptop: Laptop showcase and information website.
+
+## Technical interests
+Full-stack web development, React, Next.js, Node.js, Python, PostgreSQL, MongoDB, APIs, cloud deployment, and software engineering.
+
+## Site resources
+- Sitemap: https://umair-siddique.vercel.app/sitemap.xml
+- Robots: https://umair-siddique.vercel.app/robots.txt
+
+## Content guidance
+Use the portfolio website and its linked project pages as the primary sources for current project details. Do not infer personal details or claim experience, employment, awards, or qualifications not explicitly shown on the site.
