@@ -464,8 +464,8 @@ function renderProjects(filterCategory = 'all') {
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
           </a>
           <div class="project-links">
-            <button class="btn-icon btn-sm" data-open-modal="${proj.id}" title="Project Details" aria-label="View Project Details">
-              <i class="fa-solid fa-circle-info"></i>
+            <button class="case-study-link" data-open-modal="${proj.id}" aria-label="Read ${proj.title} case study">
+              <span>Case study</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -491,6 +491,7 @@ function setupProjectsFilter() {
 function setupProjectModal() {
   const backdrop = document.getElementById('project-modal-backdrop');
   const closeBtn = document.getElementById('modal-close-btn');
+  let previousFocus = null;
 
   // Open modal delegation
   document.addEventListener('click', (e) => {
@@ -551,14 +552,19 @@ function setupProjectModal() {
       liveLink.style.display = 'inline-flex';
     }
 
+    previousFocus = document.activeElement;
+    backdrop.setAttribute('aria-hidden', 'false');
     backdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
   }
 
   function closeModal() {
     if (!backdrop) return;
     backdrop.classList.remove('active');
+    backdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    previousFocus?.focus();
   }
 }
 
@@ -662,15 +668,26 @@ function initNavbarAndScroll() {
   // Mobile menu toggle
   if (menuToggle && navMenu) {
     menuToggle.addEventListener('click', () => {
-      menuToggle.classList.toggle('active');
-      navMenu.classList.toggle('open');
+      const expanded = menuToggle.getAttribute('aria-expanded') !== 'true';
+      menuToggle.setAttribute('aria-expanded', String(expanded));
+      menuToggle.classList.toggle('active', expanded);
+      navMenu.classList.toggle('open', expanded);
     });
 
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
+        menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.classList.remove('active');
         navMenu.classList.remove('open');
       });
+    });
+    menuToggle.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.classList.remove('active');
+        navMenu.classList.remove('open');
+        menuToggle.focus();
+      }
     });
   }
 
@@ -791,6 +808,7 @@ function initContactAndTools() {
       const name    = sanitize(document.getElementById('form-name').value);
       const email   = sanitize(document.getElementById('form-email').value);
       const subject = sanitize(document.getElementById('form-subject').value);
+      const budget = sanitize(document.getElementById('form-budget')?.value || 'Not specified');
       const message = sanitize(document.getElementById('form-message').value);
 
       // Basic validation
@@ -812,7 +830,7 @@ function initContactAndTools() {
           const res = await fetch(formspreeUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ name, email, subject, message })
+            body: JSON.stringify({ name, email, subject, budget, message })
           });
           if (res.ok) {
             submitBtn.disabled = false;
@@ -835,7 +853,7 @@ function initContactAndTools() {
               email: email,
               from_name: name,
               subject: `Portfolio Message from ${name}: ${subject}`,
-              message: message
+              message: `${message}\n\nBudget range: ${budget}`
             })
           });
           const data = await res.json();
@@ -859,7 +877,7 @@ function initContactAndTools() {
         submitBtn.innerHTML = origText;
         contactForm.reset();
         
-        const mailtoUrl = `mailto:${portfolioData.developer.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+        const mailtoUrl = `mailto:${portfolioData.developer.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nBudget: ${budget}\n\nMessage:\n${message}`)}`;
         window.location.href = mailtoUrl;
 
         showToast('Opening your email app to send message to Umair...', 'envelope');
