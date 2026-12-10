@@ -204,7 +204,7 @@ console.log('Building resilient software architectures that solve real problems.
     },
     {
       id: "umair-mobile",
-      title: "Umair Mobile - Smartphone E-Commerce Platform",
+      title: "Umair Mobile",
       category: "web",
       categories: ["all", "web", "fullstack"],
       categoryLabel: "Next.js E-Commerce",
