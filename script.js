@@ -654,7 +654,7 @@ function initScrollReveal() {
     const isCard = el.matches('.project-card, .cert-card, .focus-card, .tech-layer-group, .tech-badge-chip, .principle-card, .service-card, .pipeline-card, .metric-item');
     if (isCard) {
       const siblings = Array.from(el.parentElement.children)
-        .filter(sibling => sibling.matches('.project-card, .cert-card, .focus-card, .tech-layer-group, .tech-badge-chip, .principle-card'));
+        .filter(sibling => sibling.matches('.project-card, .cert-card, .focus-card, .tech-layer-group, .tech-badge-chip, .principle-card, .service-card, .pipeline-card, .metric-item'));
       const cardIndex = Math.max(0, siblings.indexOf(el));
       const direction = cardIndex % 2 === 0 ? 'left' : 'right';
       el.classList.add(direction === 'left' ? 'reveal-from-left' : 'reveal-from-right');
@@ -771,6 +771,22 @@ function initCinematicMotion() {
       showcase.style.transform = '';
     }, { passive: true });
   }
+
+  document.querySelectorAll('.project-card').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width;
+      const py = (event.clientY - rect.top) / rect.height;
+      const rotateY = (px - .5) * 5;
+      const rotateX = (.5 - py) * 4;
+      card.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+      card.style.setProperty('--card-pointer-x', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--card-pointer-y', `${(py * 100).toFixed(1)}%`);
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    }, { passive: true });
+  });
 
   document.querySelectorAll('.hero-actions .btn, #nav-hire-btn').forEach((button) => {
     button.addEventListener('pointermove', (event) => {
