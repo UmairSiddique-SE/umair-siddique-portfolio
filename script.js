@@ -20,7 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initDynamicContent();
   initScrollObservers();
   initNavbarAndScroll();
+  initCinematicMotion();
   initTestimonialSlider();
+  document.documentElement.classList.add("motion-ready");
   initContactAndTools();
 });
 
@@ -622,7 +624,7 @@ function initScrollObservers() {
 function initScrollReveal() {
   if (!('IntersectionObserver' in window)) {
     document.querySelectorAll(
-      '.section-header, .project-card, .tech-layer-group, .tech-badge-chip, .cert-card, .principle-card, .focus-card, .contact-card, .contact-info-card, .contact-form-card, .metrics-grid, .hero-content, .hero-photo-showcase'
+      '.section-header, .project-card, .tech-layer-group, .tech-badge-chip, .cert-card, .principle-card, .focus-card, .contact-card, .contact-info-card, .contact-form-card, .metrics-grid, .metric-item, .hero-content, .hero-photo-showcase, .service-card, .pipeline-card, .about-layout > img, .about-layout > div'
     ).forEach(el => el.classList.add('active'));
     return;
   }
@@ -640,7 +642,7 @@ function initScrollReveal() {
   });
 
   const targets = document.querySelectorAll(
-    '.section-header, .project-card, .tech-layer-group, .tech-badge-chip, .cert-card, .principle-card, .focus-card, .contact-card, .contact-info-card, .contact-form-card, .metrics-grid, .hero-content, .hero-photo-showcase'
+    '.section-header, .project-card, .tech-layer-group, .tech-badge-chip, .cert-card, .principle-card, .focus-card, .contact-card, .contact-info-card, .contact-form-card, .metrics-grid, .metric-item, .hero-content, .hero-photo-showcase, .service-card, .pipeline-card, .about-layout > img, .about-layout > div'
   );
 
   targets.forEach(el => {
@@ -649,7 +651,7 @@ function initScrollReveal() {
     el.classList.add('reveal');
 
     // Cards alternate directions so they appear to enter from both sides.
-    const isCard = el.matches('.project-card, .cert-card, .focus-card, .tech-layer-group, .tech-badge-chip, .principle-card');
+    const isCard = el.matches('.project-card, .cert-card, .focus-card, .tech-layer-group, .tech-badge-chip, .principle-card, .service-card, .pipeline-card, .metric-item');
     if (isCard) {
       const siblings = Array.from(el.parentElement.children)
         .filter(sibling => sibling.matches('.project-card, .cert-card, .focus-card, .tech-layer-group, .tech-badge-chip, .principle-card'));
@@ -745,6 +747,42 @@ function initNavbarAndScroll() {
 /* ==========================================================================
    8. How I Work — Process Cards
    ========================================================================== */
+/* Lightweight cinematic pointer motion; disabled for touch and reduced-motion users. */
+function initCinematicMotion() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hero = document.querySelector('.hero');
+  const showcase = document.querySelector('.hero-photo-showcase');
+  if (reduceMotion || !finePointer) return;
+
+  if (hero && showcase) {
+    let frame = 0;
+    hero.addEventListener('pointermove', (event) => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        showcase.style.transform = `translate3d(${(x * 12).toFixed(1)}px,${(y * 10).toFixed(1)}px,0)`;
+      });
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      showcase.style.transform = '';
+    }, { passive: true });
+  }
+
+  document.querySelectorAll('.hero-actions .btn, #nav-hire-btn').forEach((button) => {
+    button.addEventListener('pointermove', (event) => {
+      const rect = button.getBoundingClientRect();
+      const dx = (event.clientX - rect.left - rect.width / 2) * .055;
+      const dy = (event.clientY - rect.top - rect.height / 2) * .08;
+      button.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
+    }, { passive: true });
+    button.addEventListener('pointerleave', () => { button.style.translate = ''; }, { passive: true });
+  });
+}
+
 function initTestimonialSlider() {
   renderEngineeringPipeline();
 }
