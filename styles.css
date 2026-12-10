@@ -1059,6 +1059,30 @@ body {
   overflow: hidden;
 }
 
+.project-artwork-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(0, 242, 254, 0.22), transparent 48%),
+    linear-gradient(135deg, rgba(8, 18, 38, 0.96), rgba(18, 34, 68, 0.92));
+}
+.project-artwork-mark span {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border: 1px solid rgba(0, 242, 254, 0.55);
+  border-radius: 24px;
+  color: #e8fbff;
+  background: rgba(0, 242, 254, 0.08);
+  box-shadow: 0 0 36px rgba(0, 242, 254, 0.16);
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
 .project-cover-image {
   position: absolute;
   inset: 0;
