@@ -641,7 +641,13 @@ function initScrollReveal() {
     }
 
     el.dataset.revealReady = 'true';
-    revealObserver.observe(el);
+
+    // Let the browser paint the hidden reveal state before observing. This is
+    // especially important for project cards injected dynamically with innerHTML;
+    // otherwise an already-visible card can become active before its first paint.
+    requestAnimationFrame(() => {
+      if (el.isConnected) revealObserver.observe(el);
+    });
   });
 }
 
