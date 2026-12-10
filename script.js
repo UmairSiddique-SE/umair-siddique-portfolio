@@ -458,8 +458,8 @@ function renderProjects(filterCategory = 'all') {
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
           </a>
           <div class="project-links">
-            <button class="btn-icon btn-sm" data-open-modal="${proj.id}" title="Project Details" aria-label="View Project Details">
-              <i class="fa-solid fa-circle-info"></i>
+            <button class="case-study-link" data-open-modal="${proj.id}" aria-label="Read ${proj.title} case study">
+              <span>Case study</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -815,6 +815,7 @@ function initContactAndTools() {
       const name    = sanitize(document.getElementById('form-name').value);
       const email   = sanitize(document.getElementById('form-email').value);
       const subject = sanitize(document.getElementById('form-subject').value);
+      const budget = sanitize(document.getElementById('form-budget')?.value || 'Not specified');
       const message = sanitize(document.getElementById('form-message').value);
 
       // Basic validation
@@ -836,7 +837,7 @@ function initContactAndTools() {
           const res = await fetch(formspreeUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ name, email, subject, message })
+            body: JSON.stringify({ name, email, subject, budget, message })
           });
           if (res.ok) {
             submitBtn.disabled = false;
@@ -859,7 +860,7 @@ function initContactAndTools() {
               email: email,
               from_name: name,
               subject: `Portfolio Message from ${name}: ${subject}`,
-              message: message
+              message: `${message}\n\nBudget range: ${budget}`
             })
           });
           const data = await res.json();
@@ -883,7 +884,7 @@ function initContactAndTools() {
         submitBtn.innerHTML = origText;
         contactForm.reset();
         
-        const mailtoUrl = `mailto:${portfolioData.developer.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+        const mailtoUrl = `mailto:${portfolioData.developer.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nBudget: ${budget}\n\nMessage:\n${message}`)}`;
         window.location.href = mailtoUrl;
 
         showToast('Opening your email app to send message to Umair...', 'envelope');
