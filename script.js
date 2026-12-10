@@ -389,6 +389,7 @@ function getProjectLogoIcon(project) {
     "meterpro-official": '<circle cx="12" cy="12" r="8.5"/><path d="M7 15a5.5 5.5 0 0 1 10 0M12 12l3.5-3.5M8 18h8"/>',
     "personal-expense-tracker": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 9h8M8 13h2m3 0h3M8 17h2m3 0h3"/>',
     "schoolos": '<path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M21 9v6"/>',
+    "umair-mobile": '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/>',
     "premium-laptop-store": '<rect x="5" y="4" width="14" height="11" rx="1.5"/><path d="M2.5 19h19l-1.5-4H4l-1.5 4Z"/>'
   };
   const paths = icons[project.id] || '<path d="M4 12h16M12 4v16"/>';
