@@ -1065,18 +1065,25 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(8, 18, 38, 0.96), rgba(18, 34, 68, 0.92));
+  pointer-events: none;
+  background: transparent;
 }
 .project-artwork-mark span {
   display: grid;
   place-items: center;
-  width: 76px;
-  height: 76px;
-  border: 1px solid rgba(0, 242, 254, 0.45);
-  border-radius: 20px;
-  color: #e8fbff;
-  background: rgba(0, 242, 254, 0.08);
-  font-size: 2rem;
+  width: 82px;
+  height: 82px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 22px;
+  color: #ffffff;
+  background: rgba(8, 18, 38, 0.28);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(4px);
+}
+.project-artwork-mark svg {
+  display: block;
+  width: 42px;
+  height: 42px;
 }
 .project-cover-image {
   position: absolute;
