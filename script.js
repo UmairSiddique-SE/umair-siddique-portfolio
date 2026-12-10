@@ -383,14 +383,16 @@ function renderEngineeringPipeline() {
   `).join('');
 }
 
-/* --- Lightweight project identity marks (no external image requests) --- */
+/* --- Lightweight inline SVG logos for each featured project --- */
 function getProjectLogoIcon(project) {
-  const name = (project.title || "").toLowerCase();
-  if (name.includes("meter")) return "fa-solid fa-gauge-high";
-  if (name.includes("hisab")) return "fa-solid fa-calculator";
-  if (name.includes("school") || name.includes("edu")) return "fa-solid fa-graduation-cap";
-  if (name.includes("laptop")) return "fa-solid fa-laptop";
-  return "fa-solid fa-code";
+  const icons = {
+    "meterpro-official": '<circle cx="12" cy="12" r="8.5"/><path d="M7 15a5.5 5.5 0 0 1 10 0M12 12l3.5-3.5M8 18h8"/>',
+    "personal-expense-tracker": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 9h8M8 13h2m3 0h3M8 17h2m3 0h3"/>',
+    "schoolos": '<path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M21 9v6"/>',
+    "premium-laptop-store": '<rect x="5" y="4" width="14" height="11" rx="1.5"/><path d="M2.5 19h19l-1.5-4H4l-1.5 4Z"/>'
+  };
+  const paths = icons[project.id] || '<path d="M4 12h16M12 4v16"/>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>';
 }
 
 /* --- Render Projects --- */
@@ -441,7 +443,7 @@ function renderProjects(filterCategory = 'all') {
     return `
     <div class="project-card glass-card" data-project-id="${proj.id}">
       <div class="project-banner" style="background: ${proj.imageGradient}">
-        <div class="project-artwork-mark" aria-hidden="true"><span>${proj.title.split(/\s+/).map(word => word[0]).join("").slice(0, 3)}</span></div>
+        <div class="project-artwork-mark"><span>${getProjectLogoIcon(proj)}</span></div>
         <div class="project-banner-overlay"></div>
         <div class="project-category-tag">${proj.categoryLabel}</div>
         <span class="project-status-badge ${proj.status}">
