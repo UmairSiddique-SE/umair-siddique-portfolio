@@ -3174,3 +3174,185 @@ html[data-auto-theme="cream"] .btn-secondary {
 @media (prefers-reduced-motion:reduce) {
   html,body,.glass-card,.hero-photo-frame,.about-layout > img { transition-duration:.01ms!important; }
 }
+
+
+/* ==========================================================================
+   FINAL CLEAN THEME SYSTEM — one animated-accent dark theme + warm light
+   ========================================================================== */
+html[data-theme-mode="dark"],
+html[data-theme-mode="dark"] body {
+  color-scheme: dark;
+  background-color: #070b18 !important;
+  color: #f5f7ff !important;
+}
+html[data-theme-mode="dark"] body {
+  background-image:
+    radial-gradient(rgba(112,190,255,.075) 1px,transparent 1px),
+    radial-gradient(ellipse 85% 52% at 50% -12%,rgba(44,174,255,.25),transparent 68%),
+    radial-gradient(ellipse 60% 52% at 100% 24%,rgba(137,75,238,.2),transparent 72%),
+    radial-gradient(ellipse 60% 55% at 0% 76%,rgba(24,173,215,.17),transparent 72%),
+    linear-gradient(145deg,#070b18 0%,#0a1025 48%,#090b1c 100%) !important;
+  background-size:34px 34px,180% 180%,180% 180%,180% 180%,100% 100% !important;
+  background-attachment:fixed !important;
+}
+.theme-toggle {
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  min-height:40px; padding:.55rem .85rem; border-radius:999px;
+  border:1px solid rgba(137,174,255,.28);
+  background:rgba(18,29,56,.78); color:#edf3ff;
+  font:600 .8rem var(--font-sans); cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+  white-space:nowrap;
+}
+.theme-toggle:hover { transform:translateY(-1px); border-color:var(--accent-primary); }
+.theme-toggle:focus-visible { outline:2px solid #66e8ff; outline-offset:3px; }
+.theme-toggle i { color:#ffd36b; font-size:.95rem; }
+.nav-actions { display:flex; align-items:center; gap:.65rem; }
+.about-layout > img {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:0 18px 48px rgba(0,0,0,.22) !important;
+}
+.hero-photo-frame { border-radius:50% !important; }
+
+/* Remove blur/shadow artifacts from lettering while retaining the portrait effects. */
+h1,h2,h3,h4,p,a,button,span,label,li {
+  text-shadow:none;
+  -webkit-text-stroke:0;
+}
+.hero-title,.section-title,.hero-description,.section-desc,
+.project-title,.project-tagline,.service-card h3,.service-card p,
+.about-layout p,.nav-link,.logo,.metric-num {
+  filter:none;
+}
+
+/* Warm cream theme: coherent surfaces, readable text and controls. */
+html[data-theme-mode="light"],
+html[data-theme-mode="light"] body {
+  color-scheme:light;
+  background-color:#f6f0e5 !important;
+  color:#29251f !important;
+}
+html[data-theme-mode="light"] body {
+  background-image:
+    radial-gradient(rgba(132,103,70,.065) 1px,transparent 1px),
+    radial-gradient(ellipse 80% 48% at 50% -8%,rgba(210,177,133,.28),transparent 70%),
+    linear-gradient(145deg,#f6f0e5,#eee4d4 58%,#faf6ed) !important;
+  background-size:34px 34px,180% 180%,100% 100% !important;
+  background-attachment:fixed !important;
+  animation:none !important;
+}
+html[data-theme-mode="light"] #bg-canvas,
+html[data-theme-mode="light"] .ambient-glow { opacity:.10 !important; }
+html[data-theme-mode="light"] .site-header,
+html[data-theme-mode="light"] .site-header.scrolled {
+  background:rgba(250,246,238,.94) !important;
+  border-bottom:1px solid rgba(135,99,61,.16) !important;
+  box-shadow:0 8px 28px rgba(80,60,38,.07) !important;
+}
+html[data-theme-mode="light"] .logo,
+html[data-theme-mode="light"] .nav-link,
+html[data-theme-mode="light"] .hero-title,
+html[data-theme-mode="light"] .hero-greeting-line,
+html[data-theme-mode="light"] .hero-subtitle,
+html[data-theme-mode="light"] .section-title,
+html[data-theme-mode="light"] .project-title,
+html[data-theme-mode="light"] .service-card h3,
+html[data-theme-mode="light"] .focus-card-title,
+html[data-theme-mode="light"] .cert-title,
+html[data-theme-mode="light"] .contact-card-title,
+html[data-theme-mode="light"] .process-grid h3,
+html[data-theme-mode="light"] .pipeline-title { color:#29251f !important; }
+html[data-theme-mode="light"] .hero-description,
+html[data-theme-mode="light"] .section-desc,
+html[data-theme-mode="light"] .about-layout p,
+html[data-theme-mode="light"] .project-tagline,
+html[data-theme-mode="light"] .service-card p,
+html[data-theme-mode="light"] .cert-desc,
+html[data-theme-mode="light"] .footer-desc,
+html[data-theme-mode="light"] .metric-label,
+html[data-theme-mode="light"] .process-grid p { color:#665d51 !important; }
+html[data-theme-mode="light"] .glass-card,
+html[data-theme-mode="light"] .project-card,
+html[data-theme-mode="light"] .service-card,
+html[data-theme-mode="light"] .focus-card,
+html[data-theme-mode="light"] .principle-card,
+html[data-theme-mode="light"] .cert-card,
+html[data-theme-mode="light"] .contact-card,
+html[data-theme-mode="light"] .contact-info-card,
+html[data-theme-mode="light"] .contact-form-card,
+html[data-theme-mode="light"] .tech-layer-group,
+html[data-theme-mode="light"] .process-grid li {
+  background:rgba(255,252,246,.92) !important;
+  border-color:rgba(135,99,61,.18) !important;
+  box-shadow:0 12px 34px rgba(83,63,42,.07) !important;
+  color:#29251f !important;
+}
+html[data-theme-mode="light"] .hero-photo-badge {
+  background:rgba(255,250,240,.96) !important;
+  color:#514332 !important;
+  border-color:rgba(166,107,63,.24) !important;
+}
+html[data-theme-mode="light"] .hero-photo-frame {
+  border-color:rgba(166,107,63,.38) !important;
+  box-shadow:0 0 0 8px rgba(166,107,63,.07),0 20px 52px rgba(83,63,42,.15) !important;
+}
+html[data-theme-mode="light"] .form-input,
+html[data-theme-mode="light"] .form-textarea,
+html[data-theme-mode="light"] select {
+  background:#fffdf8 !important; color:#29251f !important;
+  border-color:rgba(135,99,61,.25) !important;
+}
+html[data-theme-mode="light"] .form-input::placeholder,
+html[data-theme-mode="light"] .form-textarea::placeholder { color:#887b6b !important; }
+html[data-theme-mode="light"] .filter-btn,
+html[data-theme-mode="light"] .tech-filter-btn {
+  background:#fffaf1 !important; color:#514332 !important;
+  border-color:rgba(135,99,61,.2) !important;
+}
+html[data-theme-mode="light"] .filter-btn.active,
+html[data-theme-mode="light"] .tech-filter-btn.active {
+  background:linear-gradient(120deg,#ead8bd,#dce2d0) !important;
+  color:#352c22 !important; border-color:#b88b5d !important;
+}
+html[data-theme-mode="light"] .tech-badge-chip,
+html[data-theme-mode="light"] .tech-pill {
+  background:#f1e7d8 !important; color:#514332 !important;
+  border-color:rgba(135,99,61,.18) !important;
+}
+html[data-theme-mode="light"] .site-footer {
+  background:rgba(238,228,211,.94) !important;
+  color:#514332 !important; border-color:rgba(135,99,61,.18) !important;
+}
+html[data-theme-mode="light"] .theme-toggle {
+  background:#fffaf1; color:#514332; border-color:rgba(135,99,61,.25);
+}
+html[data-theme-mode="light"] .theme-toggle i { color:#6d7280; }
+html[data-theme-mode="light"] .btn-secondary {
+  background:#fffaf1 !important; color:#514332 !important;
+  border-color:rgba(135,99,61,.3) !important;
+}
+html[data-theme-mode="light"] .metric-num {
+  background:linear-gradient(115deg,#9a6038,#6d7c60) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  color:transparent !important;
+}
+html[data-theme-mode="light"] .nav-menu {
+  background:rgba(250,246,238,.98) !important;
+  border-color:rgba(135,99,61,.18) !important;
+}
+html[data-theme-mode="light"] .nav-link.active { color:#98613b !important; }
+html[data-theme-mode="light"] .scroll-top-btn {
+  background:#fffaf1; color:#98613b; border-color:rgba(135,99,61,.3);
+}
+@media(max-width:980px) {
+  .nav-actions { gap:.45rem; }
+  .theme-toggle { min-height:40px; padding:.5rem .7rem; }
+}
+@media(max-width:380px) {
+  .theme-toggle-label { display:none; }
+  .theme-toggle { width:40px; padding:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme-mode="light"] body { animation:none !important; }
+}
