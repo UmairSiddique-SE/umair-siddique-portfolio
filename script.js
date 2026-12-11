@@ -14,7 +14,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initAutoThemeCycle();
+  initThemeToggle();
   initParticleCanvas();
   initTypewriter();
   initDynamicContent();
@@ -28,25 +28,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ==========================================================================
-   Automatic accent palette: five rich dark palettes + warm cream light mode
+   Simple, user-controlled dark / warm-light theme
    ========================================================================== */
-function initAutoThemeCycle() {
+function initThemeToggle() {
   const root = document.documentElement;
-  const themes = [
-    { name: 'cyan', duration: 9000 },
-    { name: 'violet', duration: 9000 },
-    { name: 'emerald', duration: 9000 },
-    { name: 'amber', duration: 9000 },
-    { name: 'rose', duration: 9000 },
-    { name: 'cream', duration: 12000 }
-  ];
-  let index = 0;
-  const applyTheme = () => {
-    root.dataset.autoTheme = themes[index].name;
-    index = (index + 1) % themes.length;
-    window.setTimeout(applyTheme, themes[(index + themes.length - 1) % themes.length].duration);
+  const button = document.getElementById('theme-toggle');
+  if (!button) return;
+
+  let savedTheme = 'dark';
+  try {
+    const stored = localStorage.getItem('portfolio-theme');
+    if (stored === 'dark' || stored === 'light') savedTheme = stored;
+  } catch (_) {}
+
+  const applyTheme = (theme) => {
+    const isLight = theme === 'light';
+    root.dataset.themeMode = isLight ? 'light' : 'dark';
+    button.setAttribute('aria-pressed', String(isLight));
+    button.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    button.innerHTML = isLight
+      ? '<i class="fa-solid fa-moon" aria-hidden="true"></i><span class="theme-toggle-label">Dark</span>'
+      : '<i class="fa-solid fa-sun" aria-hidden="true"></i><span class="theme-toggle-label">Light</span>';
+    try { localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark'); } catch (_) {}
   };
-  applyTheme();
+
+  applyTheme(savedTheme);
+  button.addEventListener('click', () => {
+    applyTheme(root.dataset.themeMode === 'light' ? 'dark' : 'light');
+  });
 }
 
 /* ==========================================================================
