@@ -202,9 +202,18 @@ body {
   animation: auroraFloat 18s ease-in-out infinite alternate;
 }
 @keyframes auroraFloat {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(30px, 40px) scale(1.08); }
-  100% { transform: translate(-30px, -20px) scale(0.95); }
+  0% {
+    transform: translate(0, 0) scale(1);
+    filter: blur(110px) hue-rotate(0deg);
+  }
+  50% {
+    transform: translate(30px, 40px) scale(1.08);
+    filter: blur(110px) hue-rotate(120deg);
+  }
+  100% {
+    transform: translate(-30px, -20px) scale(0.95);
+    filter: blur(110px) hue-rotate(240deg);
+  }
 }
 
 .glow-1 {
