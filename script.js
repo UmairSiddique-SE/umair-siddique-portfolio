@@ -35,7 +35,7 @@ function initThemeToggle() {
   const button = document.getElementById('theme-toggle');
   if (!button) return;
 
-  let savedTheme = 'dark';
+  let savedTheme = 'light';
   try {
     const stored = localStorage.getItem('portfolio-theme');
     if (stored === 'dark' || stored === 'light') savedTheme = stored;
@@ -44,6 +44,8 @@ function initThemeToggle() {
   const applyTheme = (theme) => {
     const isLight = theme === 'light';
     root.dataset.themeMode = isLight ? 'light' : 'dark';
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', isLight ? '#f4ead9' : '#070b18');
     button.setAttribute('aria-pressed', String(isLight));
     button.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
     button.innerHTML = isLight
