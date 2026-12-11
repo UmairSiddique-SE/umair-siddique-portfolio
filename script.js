@@ -193,11 +193,11 @@ function initTypewriter() {
   if (!el) return;
 
   const roles = [
-    'Web Applications',
-    'Backend APIs',
-    'Cross-Platform Mobile Apps',
-    'SaaS Products',
-    'Database-Driven Systems'
+    'React.js Interfaces',
+    'Next.js Applications',
+    'NestJS Backend APIs',
+    'Flutter Mobile Apps',
+    'SaaS Products'
   ];
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
