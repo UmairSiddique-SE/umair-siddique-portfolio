@@ -789,13 +789,12 @@ function initContactAndTools() {
       timeZone: 'Asia/Karachi',
       hour: '2-digit',
       minute: '2-digit',
-      second: '2-digit',
       hour12: true
     };
     clockEl.textContent = `${now.toLocaleTimeString('en-US', options)} PKT`;
   }
   updateTime();
-  setInterval(updateTime, 1000);
+  setInterval(updateTime, 30000);
 
   // One-click Copy Email
   const copyEmailBtn = document.getElementById('copy-email-btn');
