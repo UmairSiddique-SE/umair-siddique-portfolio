@@ -2969,3 +2969,34 @@ section:not(.hero) { scroll-margin-top: 90px; }
   body { animation: none !important; }
   .hero::before { display: none; }
 }
+
+
+/* FINAL AUTO-COLOR CYCLE FIX
+   Keep the aurora color cycle independent from the movement animation.
+   The blur is included in every keyframe so it cannot disappear mid-cycle. */
+@keyframes portfolioAuroraColorCycle {
+  0%   { filter: blur(95px) hue-rotate(0deg); }
+  25%  { filter: blur(95px) hue-rotate(90deg); }
+  50%  { filter: blur(95px) hue-rotate(180deg); }
+  75%  { filter: blur(95px) hue-rotate(270deg); }
+  100% { filter: blur(95px) hue-rotate(360deg); }
+}
+.glow-1 {
+  animation: auroraFloat 17s ease-in-out infinite alternate,
+             portfolioAuroraColorCycle 24s linear infinite !important;
+}
+.glow-2 {
+  animation: auroraFloat 22s ease-in-out infinite alternate,
+             portfolioAuroraColorCycle 31s linear infinite reverse !important;
+}
+.glow-3 {
+  animation: auroraFloat 19s ease-in-out infinite alternate,
+             portfolioAuroraColorCycle 28s linear infinite !important;
+}
+/* Reduced-motion devices still get a slow color-only transition; no drifting blobs. */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow { animation: none !important; }
+  .glow-1 { animation: portfolioAuroraColorCycle 36s linear infinite !important; }
+  .glow-2 { animation: portfolioAuroraColorCycle 44s linear infinite reverse !important; }
+  .glow-3 { animation: portfolioAuroraColorCycle 40s linear infinite !important; }
+}
