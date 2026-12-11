@@ -440,6 +440,7 @@ function renderProjects(filterCategory = 'all') {
     return `
     <div class="project-card glass-card" data-project-id="${proj.id}">
       <div class="project-banner" style="background: ${proj.imageGradient}">
+        <img class="project-preview-image" src="${proj.previewImage || ''}" alt="${proj.title} live website preview" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="project-artwork-mark"><span>${getProjectLogoIcon(proj)}</span></div>
         <div class="project-banner-overlay"></div>
         <div class="project-category-tag">${proj.categoryLabel}</div>
