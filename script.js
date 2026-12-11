@@ -672,41 +672,40 @@ function initNavbarAndScroll() {
     });
   }
 
-  // Scroll events
-  window.addEventListener('scroll', () => {
+  // Batch scroll work into one animation frame to avoid repeated layout reads.
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  let scrollTicking = false;
+  const updateScrollUI = () => {
     const scrollPos = window.scrollY;
 
-    // Top glowing scroll progress bar
     if (scrollProgressBar) {
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-      scrollProgressBar.style.width = scrolled + '%';
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? (scrollPos / maxScroll) * 100 : 0;
+      scrollProgressBar.style.width = progress + '%';
     }
 
-    // Header glass background
-    if (header) {
-      if (scrollPos > 50) header.classList.add('scrolled');
-      else header.classList.remove('scrolled');
+    if (header) header.classList.toggle('scrolled', scrollPos > 50);
+
+    let activeId = '';
+    for (const section of sections) {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 120 && rect.bottom > 120) activeId = section.id;
     }
+    if (activeId) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+      });
+    }
+    scrollTicking = false;
+  };
 
-    // Scroll spy for active nav link
-    const sections = document.querySelectorAll('section');
-    sections.forEach(sec => {
-      const top = sec.offsetTop - 120;
-      const height = sec.offsetHeight;
-      const id = sec.getAttribute('id');
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-  });
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScrollUI);
+    }
+  }, { passive: true });
+  updateScrollUI();
 
   // Scroll to Top
   if (scrollTopBtn) {
@@ -956,16 +955,3 @@ function showToast(message, iconName = 'bell') {
 
 
 
-/* Discourage casual copying of certificate previews. This cannot prevent OS screenshots. */
-document.addEventListener('contextmenu', (event) => {
-  if (event.target.closest('.cert-card')) event.preventDefault();
-});
-document.addEventListener('dragstart', (event) => {
-  if (event.target.closest('.cert-card')) event.preventDefault();
-});
-document.addEventListener('keydown', (event) => {
-  const inCertificates = event.target.closest?.('.cert-card');
-  if (inCertificates && (event.ctrlKey || event.metaKey) && ['s', 'p', 'u'].includes(event.key.toLowerCase())) {
-    event.preventDefault();
-  }
-});
