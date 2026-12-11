@@ -14,7 +14,6 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initThemeSwitcher();
   initParticleCanvas();
   initTypewriter();
   initDynamicContent();
@@ -27,71 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. Theme Switcher System
-   ========================================================================== */
-function initThemeSwitcher() {
-  const themeToggleBtn = document.getElementById('theme-toggle-btn');
-  const themeMenu = document.getElementById('theme-dropdown-menu');
-  const themeOptions = document.querySelectorAll('.theme-option');
-  const htmlEl = document.documentElement;
-  const THEMES = ['cyan', 'violet', 'emerald', 'amber', 'rose'];
-  const savedTheme = localStorage.getItem('portfolio_theme_v2') || 'emerald';
-  const initialTheme = THEMES.includes(savedTheme) ? savedTheme : 'emerald';
-
-  function applyTheme(themeName) {
-    if (!THEMES.includes(themeName)) return;
-    htmlEl.setAttribute('data-theme', themeName);
-    localStorage.setItem('portfolio_theme_v2', themeName);
-    themeOptions.forEach(option => {
-      const isActive = option.getAttribute('data-set-theme') === themeName;
-      option.classList.toggle('active', isActive);
-      if (isActive) option.setAttribute('aria-pressed', 'true');
-      else option.setAttribute('aria-pressed', 'false');
-    });
-    const swatch = document.getElementById('current-theme-swatch');
-    if (swatch) swatch.className = `theme-swatch swatch-${themeName}`;
-  }
-
-  function setMenuOpen(isOpen) {
-    if (!themeMenu || !themeToggleBtn) return;
-    themeMenu.classList.toggle('open', isOpen);
-    themeMenu.setAttribute('aria-hidden', String(!isOpen));
-    themeToggleBtn.setAttribute('aria-expanded', String(isOpen));
-  }
-
-  applyTheme(initialTheme);
-
-  if (!themeToggleBtn || !themeMenu) return;
-
-  themeToggleBtn.addEventListener('click', (event) => {
-    event.stopPropagation();
-    setMenuOpen(!themeMenu.classList.contains('open'));
-  });
-
-  document.addEventListener('click', (event) => {
-    if (!themeMenu.contains(event.target) && !themeToggleBtn.contains(event.target)) {
-      setMenuOpen(false);
-    }
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && themeMenu.classList.contains('open')) {
-      setMenuOpen(false);
-      themeToggleBtn.focus();
-    }
-  });
-
-  themeOptions.forEach(option => {
-    option.addEventListener('click', () => {
-      applyTheme(option.getAttribute('data-set-theme'));
-      setMenuOpen(false);
-      showToast(`Theme switched to ${option.textContent.trim()}.`, 'palette');
-      themeToggleBtn.focus();
-    });
-  });
-}
-/* ==========================================================================
-   2. Ambient Particle Canvas with Mouse Interactivity
+   1. Ambient Particle Canvas with Mouse Interactivity
    ========================================================================== */
 function initParticleCanvas() {
   const canvas = document.getElementById('bg-canvas');
