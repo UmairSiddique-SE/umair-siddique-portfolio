@@ -35,7 +35,7 @@ function initThemeToggle() {
   const button = document.getElementById('theme-toggle');
   if (!button) return;
 
-  let savedTheme = 'light';
+  let savedTheme = 'dark';
   try {
     const stored = localStorage.getItem('portfolio-theme-v2');
     if (stored === 'dark' || stored === 'light') savedTheme = stored;
@@ -49,8 +49,8 @@ function initThemeToggle() {
     button.setAttribute('aria-pressed', String(isLight));
     button.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
     button.innerHTML = isLight
-      ? '<i class="fa-solid fa-moon" aria-hidden="true"></i>'
-      : '<i class="fa-solid fa-sun" aria-hidden="true"></i>';
+      ? '<i class="fa-solid fa-moon" aria-hidden="true"></i><span class="theme-toggle-label">Dark</span>'
+      : '<i class="fa-solid fa-sun" aria-hidden="true"></i><span class="theme-toggle-label">Light</span>';
     try { localStorage.setItem('portfolio-theme-v2', isLight ? 'light' : 'dark'); } catch (_) {}
   };
 
