@@ -35,13 +35,13 @@ function initThemeSwitcher() {
   const themeOptions = document.querySelectorAll('.theme-option');
   const htmlEl = document.documentElement;
   const THEMES = ['cyan', 'violet', 'emerald', 'amber', 'rose'];
-  const savedTheme = localStorage.getItem('portfolio_theme') || 'emerald';
+  const savedTheme = localStorage.getItem('portfolio_theme_v2') || 'emerald';
   const initialTheme = THEMES.includes(savedTheme) ? savedTheme : 'emerald';
 
   function applyTheme(themeName) {
     if (!THEMES.includes(themeName)) return;
     htmlEl.setAttribute('data-theme', themeName);
-    localStorage.setItem('portfolio_theme', themeName);
+    localStorage.setItem('portfolio_theme_v2', themeName);
     themeOptions.forEach(option => {
       const isActive = option.getAttribute('data-set-theme') === themeName;
       option.classList.toggle('active', isActive);
