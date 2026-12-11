@@ -123,6 +123,13 @@ section[id],.metrics-strip{scroll-margin-top:calc(var(--header-height) + 16px)}
 .modal-title,.modal-section-title{color:var(--ink)!important}.modal-tagline,.modal-description{color:var(--muted)!important}
 .toast{background:var(--ink)!important;color:#fff!important}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 48%,transparent)!important;outline-offset:3px}
+@media(max-width:1100px){
+ .menu-toggle{display:block!important;color:var(--ink-2)!important}
+ .nav-menu{position:fixed!important;top:var(--header-height)!important;left:0!important;width:100%!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:1.2rem!important;gap:.35rem!important;background:rgba(250,249,244,.98)!important;border-bottom:1px solid var(--line)!important;box-shadow:var(--shadow-lg)!important;opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .2s,transform .2s!important;z-index:999!important}
+ .nav-menu.open{opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important}
+ .nav-link{padding:.8rem!important;border-radius:10px}
+ .nav-link:hover{background:var(--accent-soft)!important}
+}
 @media(max-width:1050px){.nav-menu{gap:.75rem!important}.nav-link{font-size:.79rem!important}}
 @media(max-width:850px){.nav-menu{background:rgba(250,249,244,.98)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-lg)!important}.nav-link{color:var(--ink-2)!important}}
 @media(max-width:700px){
