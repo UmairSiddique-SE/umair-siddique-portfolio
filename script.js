@@ -37,7 +37,7 @@ function initThemeToggle() {
 
   let savedTheme = 'dark';
   try {
-    const stored = localStorage.getItem('portfolio-theme-v2');
+    const stored = localStorage.getItem('portfolio-theme-v3');
     if (stored === 'dark' || stored === 'light') savedTheme = stored;
   } catch (_) {}
 
@@ -51,7 +51,7 @@ function initThemeToggle() {
     button.innerHTML = isLight
       ? '<i class="fa-solid fa-moon" aria-hidden="true"></i><span class="theme-toggle-label">Dark</span>'
       : '<i class="fa-solid fa-sun" aria-hidden="true"></i><span class="theme-toggle-label">Light</span>';
-    try { localStorage.setItem('portfolio-theme-v2', isLight ? 'light' : 'dark'); } catch (_) {}
+    try { localStorage.setItem('portfolio-theme-v3', isLight ? 'light' : 'dark'); } catch (_) {}
   };
 
   applyTheme(savedTheme);
