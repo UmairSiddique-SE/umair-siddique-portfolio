@@ -68,7 +68,7 @@ a{color:inherit}
 .hero-photo-badge{background:var(--surface)!important;color:var(--ink-2)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-md)!important}
 .hero-tech-strip-bar{border-block:1px solid var(--line)!important;background:rgba(255,254,250,.72)!important}
 .tech-strip-item{color:var(--ink-2)!important}
-.metrics-strip{background:var(--surface)!important;border-block:1px solid var(--line)!important}
+.metrics-strip{background:var(--surface)!important;border-block:1px solid var(--line)!important}\n.metrics-grid{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 .metric-num{color:var(--accent)!important;font-family:'Manrope',sans-serif!important}
 .metric-label{color:var(--muted)!important}
 section[id],.metrics-strip{scroll-margin-top:calc(var(--header-height) + 16px)}
