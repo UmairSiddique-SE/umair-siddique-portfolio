@@ -47,8 +47,8 @@ function initThemeToggle() {
     button.setAttribute('aria-pressed', String(isLight));
     button.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
     button.innerHTML = isLight
-      ? '<i class="fa-solid fa-moon" aria-hidden="true"></i><span class="theme-toggle-label">Dark</span>'
-      : '<i class="fa-solid fa-sun" aria-hidden="true"></i><span class="theme-toggle-label">Light</span>';
+      ? '<i class="fa-solid fa-moon" aria-hidden="true"></i>'
+      : '<i class="fa-solid fa-sun" aria-hidden="true"></i>';
     try { localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark'); } catch (_) {}
   };
 
