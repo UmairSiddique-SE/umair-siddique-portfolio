@@ -14,7 +14,13 @@ Umair Siddique is a software engineer focused on building web applications, full
 - SchoolOS: Multi-school ERP and SaaS platform for school administration, teachers, students, parents, and accounting workflows.
 - HisabPro: Personal finance and expense-tracking application.
 - Umair Mobile: Mobile-device showcase and information website.
-- Umair Laptop: Laptop showcase and information website.
+- Umair Laptop: Laptop and PC e-commerce storefront. Project page: https://umair-siddique.vercel.app/projects/premium-laptop-store.html
+
+## Individual project pages
+- MeterPro: https://umair-siddique.vercel.app/projects/meterpro-official.html
+- HisabPro: https://umair-siddique.vercel.app/projects/personal-expense-tracker.html
+- SchoolOS: https://umair-siddique.vercel.app/projects/schoolos.html
+- Umair Mobile: https://umair-siddique.vercel.app/projects/umair-mobile.html
 
 ## Technical interests
 Full-stack web development, React, Next.js, Node.js, Python, PostgreSQL, MongoDB, APIs, cloud deployment, and software engineering.
