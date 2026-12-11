@@ -3438,6 +3438,9 @@ html[data-theme-mode="light"] .scroll-top-btn {
   .logo { max-width:calc(100vw - 120px); }
 }
 
+html[data-theme-mode="light"] { color-scheme:light; }
+html[data-theme-mode="dark"] { color-scheme:dark; }
+
 /* Warm, visibly cream—not grey-white—light palette. */
 html[data-theme-mode="light"],
 html[data-theme-mode="light"] body {
