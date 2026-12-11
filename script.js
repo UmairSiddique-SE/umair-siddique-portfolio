@@ -35,8 +35,8 @@ function initThemeSwitcher() {
   const themeOptions = document.querySelectorAll('.theme-option');
   const htmlEl = document.documentElement;
   const THEMES = ['cyan', 'violet', 'emerald', 'amber', 'rose'];
-  const savedTheme = localStorage.getItem('portfolio_theme') || 'cyan';
-  const initialTheme = THEMES.includes(savedTheme) ? savedTheme : 'cyan';
+  const savedTheme = localStorage.getItem('portfolio_theme') || 'emerald';
+  const initialTheme = THEMES.includes(savedTheme) ? savedTheme : 'emerald';
 
   function applyTheme(themeName) {
     if (!THEMES.includes(themeName)) return;
@@ -75,7 +75,7 @@ function initThemeSwitcher() {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && themeMenu.classList.contains('active')) {
+    if (event.key === 'Escape' && themeMenu.classList.contains('open')) {
       setMenuOpen(false);
       themeToggleBtn.focus();
     }
