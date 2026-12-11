@@ -3714,5 +3714,48 @@ html[data-theme-mode="light"] .hero-photo-badge :is(i,span) {
 }
 
 
+/* Light theme: keep the horizontal technology marquee readable. */
+html[data-theme-mode="light"] .hero-tech-strip-bar {
+  background:linear-gradient(105deg,rgba(255,250,241,.98),rgba(241,230,211,.98)) !important;
+  border-top:1px solid rgba(143,101,59,.22) !important;
+  border-bottom:1px solid rgba(143,101,59,.22) !important;
+  box-shadow:0 8px 24px rgba(91,65,39,.06) !important;
+}
+html[data-theme-mode="light"] .tech-strip-item,
+html[data-theme-mode="light"] .tech-strip-item span {
+  color:#59452f !important;
+  -webkit-text-fill-color:#59452f !important;
+  opacity:1 !important;
+  font-weight:650;
+}
+html[data-theme-mode="light"] .tech-strip-item i {
+  color:#98633b !important;
+  -webkit-text-fill-color:#98633b !important;
+  opacity:1 !important;
+}
+html[data-theme-mode="light"] .tech-marquee-wrapper {
+  mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);
+}
+/* Match the browser scrollbar to the warm cream palette. */
+html[data-theme-mode="light"] {
+  scrollbar-color:#b58b60 #eee0ca;
+  scrollbar-width:thin;
+}
+html[data-theme-mode="light"]::-webkit-scrollbar-track,
+html[data-theme-mode="light"] body::-webkit-scrollbar-track {
+  background:#eee0ca !important;
+}
+html[data-theme-mode="light"]::-webkit-scrollbar-thumb,
+html[data-theme-mode="light"] body::-webkit-scrollbar-thumb {
+  background:#b58b60 !important;
+  border:2px solid #eee0ca !important;
+  border-radius:999px;
+}
+html[data-theme-mode="light"]::-webkit-scrollbar-thumb:hover,
+html[data-theme-mode="light"] body::-webkit-scrollbar-thumb:hover {
+  background:#98633b !important;
+}
+
 /* Certificate previews remain clean, selectable and accessible. */
 .cert-preview-img { -webkit-user-drag: auto; user-drag: auto; pointer-events: auto; }
