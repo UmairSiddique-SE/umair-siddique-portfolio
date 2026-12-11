@@ -193,11 +193,11 @@ function initTypewriter() {
   if (!el) return;
 
   const roles = [
-    'Scalable Web Applications',
-    'Distributed Backend APIs',
-    'Modern Cloud Architecture',
-    'Cross-Platform Flutter Apps',
-    'High-Performance Systems'
+    'Web Applications',
+    'Backend APIs',
+    'Cross-Platform Mobile Apps',
+    'SaaS Products',
+    'Database-Driven Systems'
   ];
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
