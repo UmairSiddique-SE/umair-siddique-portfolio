@@ -3714,18 +3714,5 @@ html[data-theme-mode="light"] .hero-photo-badge :is(i,span) {
 }
 
 
-/* Certificate protection: deter casual copying and add a visible ownership watermark. */
-.cert-preview-box { -webkit-user-select: none; user-select: none; }
-.cert-preview-img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
-.cert-preview-box::after {
-  content: "UMAIR SIDDIQUE • PERSONAL PORTFOLIO";
-  position: absolute; z-index: 2; left: 50%; top: 50%;
-  transform: translate(-50%, -50%) rotate(-18deg);
-  width: max-content; max-width: 92%; text-align: center;
-  color: rgba(18, 25, 42, .58); font-size: clamp(.68rem, 1.5vw, .92rem);
-  font-weight: 800; letter-spacing: .12em; padding: .42rem .7rem;
-  border: 1px solid rgba(18, 25, 42, .3); background: rgba(255,255,255,.24);
-  pointer-events: none; text-shadow: 0 1px 1px rgba(255,255,255,.35);
-}
-.cert-card, .cert-preview-link, .cert-preview-box { -webkit-touch-callout: none; }
-@media print { #certifications { display: none !important; } }
+/* Certificate previews remain clean, selectable and accessible. */
+.cert-preview-img { -webkit-user-drag: auto; user-drag: auto; pointer-events: auto; }
