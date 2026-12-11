@@ -404,9 +404,6 @@ function renderProjects(filterCategory = 'all') {
   };
 
   container.innerHTML = filtered.map(proj => {
-    // For EduSphere or any project without liveUrl, open coming-soon.html
-    const demoUrl = proj.liveUrl || `coming-soon.html?project=${encodeURIComponent(proj.title)}`;
-
     return `
     <div class="project-card glass-card" data-project-id="${proj.id}">
       <div class="project-banner" style="background: ${proj.imageGradient}">
@@ -424,20 +421,6 @@ function renderProjects(filterCategory = 'all') {
         <p class="project-tagline">${proj.tagline}</p>
         <div class="project-tech-pills">
           ${proj.technologies.slice(0, 4).map(t => `<span class="tech-pill">${t}</span>`).join('')}
-        </div>
-        <div class="project-footer">
-          <a href="${demoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm project-open-btn">
-            <span>Live Demo</span>
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-          <div class="project-links">
-            <button class="case-study-link" data-open-modal="${proj.id}" aria-label="Read ${proj.title} case study">
-              <span>Case study</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </button>
-            <a class="case-study-link" href="/projects/${proj.id}.html" aria-label="Open dedicated project page for ${proj.title}">
-              <span>Project page</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-            </a>
-          </div>
         </div>
       </div>
     </div>
