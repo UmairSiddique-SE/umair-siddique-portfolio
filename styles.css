@@ -3776,3 +3776,28 @@ html[data-theme-mode="light"] body::-webkit-scrollbar-thumb:hover {
     animation: none !important;
   }
 }
+
+
+/* Final contrast and theme defaults: keep the technology ticker readable in both modes. */
+html[data-theme-mode="dark"] .tech-strip-item { color:#d5deef !important; }
+html[data-theme-mode="dark"] .tech-strip-item .tech-icon-next { color:#f8fafc !important; }
+html[data-theme-mode="light"] .tech-strip-item { color:#514332 !important; }
+html[data-theme-mode="light"] .tech-strip-item .tech-icon-next { color:#29251f !important; }
+html[data-theme-mode="light"] .tech-strip-item .tech-icon-react { color:#087eaa !important; }
+html[data-theme-mode="light"] .tech-strip-item .tech-icon-flutter { color:#075b9a !important; }
+html[data-theme-mode="light"] .hero-tech-strip-bar {
+  background:rgba(255,250,241,.88) !important;
+  border-top:1px solid rgba(135,99,61,.16) !important;
+  border-bottom:1px solid rgba(135,99,61,.16) !important;
+}
+html[data-theme-mode="light"] .tech-marquee-wrapper {
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+html[data-theme-mode="dark"] .hero-tech-strip-bar {
+  background:rgba(9,15,31,.72) !important;
+  border-top:1px solid rgba(137,174,255,.14) !important;
+  border-bottom:1px solid rgba(137,174,255,.14) !important;
+}
+html[data-theme-mode="dark"] .tech-marquee-wrapper {
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
