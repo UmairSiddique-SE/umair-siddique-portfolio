@@ -35,13 +35,13 @@ function initThemeSwitcher() {
   const themeOptions = document.querySelectorAll('.theme-option');
   const htmlEl = document.documentElement;
   const THEMES = ['cyan', 'violet', 'emerald', 'amber', 'rose'];
-  const savedTheme = localStorage.getItem('portfolio_theme') || 'cyan';
-  const initialTheme = THEMES.includes(savedTheme) ? savedTheme : 'cyan';
+  const savedTheme = localStorage.getItem('portfolio_theme_v2') || 'emerald';
+  const initialTheme = THEMES.includes(savedTheme) ? savedTheme : 'emerald';
 
   function applyTheme(themeName) {
     if (!THEMES.includes(themeName)) return;
     htmlEl.setAttribute('data-theme', themeName);
-    localStorage.setItem('portfolio_theme', themeName);
+    localStorage.setItem('portfolio_theme_v2', themeName);
     themeOptions.forEach(option => {
       const isActive = option.getAttribute('data-set-theme') === themeName;
       option.classList.toggle('active', isActive);
@@ -75,7 +75,7 @@ function initThemeSwitcher() {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && themeMenu.classList.contains('active')) {
+    if (event.key === 'Escape' && themeMenu.classList.contains('open')) {
       setMenuOpen(false);
       themeToggleBtn.focus();
     }
@@ -440,6 +440,7 @@ function renderProjects(filterCategory = 'all') {
     return `
     <div class="project-card glass-card" data-project-id="${proj.id}">
       <div class="project-banner" style="background: ${proj.imageGradient}">
+        <img class="project-preview-image" src="${proj.previewImage || ''}" alt="${proj.title} live website preview" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="project-artwork-mark"><span>${getProjectLogoIcon(proj)}</span></div>
         <div class="project-banner-overlay"></div>
         <div class="project-category-tag">${proj.categoryLabel}</div>

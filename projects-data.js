@@ -135,6 +135,7 @@ console.log('Building resilient software architectures that solve real problems.
   projects: [
     {
       id: "meterpro-official",
+      previewImage: "https://image.thum.io/get/width/1200/crop/720/noanimate/https://meterpro-official.web.app/",
       title: "MeterPro - Electricity Utility System",
       category: "mobile",
       categories: ["all", "mobile", "fullstack"],
@@ -158,6 +159,7 @@ console.log('Building resilient software architectures that solve real problems.
     },
     {
       id: "personal-expense-tracker",
+      previewImage: "https://image.thum.io/get/width/1200/crop/720/noanimate/https://hisabpro-app.vercel.app/",
       title: "HisabPro — Personal Finance Platform",
       category: "web",
       categories: ["all", "web", "fullstack"],
@@ -181,6 +183,7 @@ console.log('Building resilient software architectures that solve real problems.
     },
     {
       id: "schoolos",
+      previewImage: "https://image.thum.io/get/width/1200/crop/720/noanimate/https://schoolos.click/",
       title: "SchoolOS - School Management System",
       category: "web",
       categories: ["all", "web", "fullstack"],
@@ -204,6 +207,7 @@ console.log('Building resilient software architectures that solve real problems.
     },
     {
       id: "umair-mobile",
+      previewImage: "https://image.thum.io/get/width/1200/crop/720/noanimate/https://app.umairmobile.workers.dev/",
       title: "Umair Mobile - Smartphone E-Commerce Store",
       category: "web",
       categories: ["all", "web", "fullstack"],
@@ -228,6 +232,7 @@ console.log('Building resilient software architectures that solve real problems.
     },
     {
       id: "premium-laptop-store",
+      previewImage: "https://image.thum.io/get/width/1200/crop/720/noanimate/https://umair-laptop.vercel.app/",
       title: "Umair Laptop - Laptop & PC E-Commerce Store",
       category: "web",
       categories: ["all", "web", "fullstack"],
