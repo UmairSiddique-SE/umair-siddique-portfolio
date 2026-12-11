@@ -3762,3 +3762,17 @@ html[data-theme-mode="light"] body::-webkit-scrollbar-thumb:hover {
 
 /* Certificate previews remain clean, selectable and accessible. */
 .cert-preview-img { -webkit-user-drag: auto; user-drag: auto; pointer-events: auto; }
+
+
+/* Respect reduced-motion preferences across every late-added animation. */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow,
+  .glow-1,
+  .glow-2,
+  .glow-3,
+  .hero-cube,
+  .hero-cube-inner,
+  .tech-marquee-track {
+    animation: none !important;
+  }
+}
