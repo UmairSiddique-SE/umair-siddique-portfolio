@@ -422,6 +422,7 @@ function renderProjects(filterCategory = 'all') {
         <div class="project-tech-pills">
           ${proj.technologies.slice(0, 4).map(t => `<span class="tech-pill">${t}</span>`).join('')}
         </div>
+        ${proj.liveUrl ? `<div class="project-actions"><a class="btn btn-primary btn-sm project-live-btn" href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" aria-label="View live ${proj.title} website"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Live View</span></a></div>` : ''}
       </div>
     </div>
   `;
