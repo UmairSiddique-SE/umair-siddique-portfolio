@@ -432,6 +432,9 @@ function renderProjects(filterCategory = 'all') {
             <button class="case-study-link" data-open-modal="${proj.id}" aria-label="Read ${proj.title} case study">
               <span>Case study</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
+            <a class="case-study-link" href="/projects/${proj.id}.html" aria-label="Open dedicated project page for ${proj.title}">
+              <span>Project page</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
       </div>
