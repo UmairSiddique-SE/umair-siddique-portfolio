@@ -951,3 +951,18 @@ function showToast(message, iconName = 'bell') {
 }
 
 
+
+
+/* Discourage casual copying of certificate previews. This cannot prevent OS screenshots. */
+document.addEventListener('contextmenu', (event) => {
+  if (event.target.closest('.cert-card')) event.preventDefault();
+});
+document.addEventListener('dragstart', (event) => {
+  if (event.target.closest('.cert-card')) event.preventDefault();
+});
+document.addEventListener('keydown', (event) => {
+  const inCertificates = event.target.closest?.('.cert-card');
+  if (inCertificates && (event.ctrlKey || event.metaKey) && ['s', 'p', 'u'].includes(event.key.toLowerCase())) {
+    event.preventDefault();
+  }
+});
