@@ -3000,3 +3000,177 @@ section:not(.hero) { scroll-margin-top: 90px; }
   .glow-2 { animation: portfolioAuroraColorCycle 44s linear infinite reverse !important; }
   .glow-3 { animation: portfolioAuroraColorCycle 40s linear infinite !important; }
 }
+
+
+/* ==========================================================================
+   FINAL VISUAL REPAIR — circular portrait, reliable about image and auto themes
+   ========================================================================== */
+html, body, .glass-card, .hero-photo-frame, .about-layout > img,
+.gradient-text, .btn-primary, .section-badge {
+  transition: background-color 1.2s ease, color 1.2s ease,
+              border-color 1.2s ease, box-shadow 1.2s ease;
+}
+
+/* Restore the circular portrait with its orbit-style ring. */
+.hero-photo-frame {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  aspect-ratio: 1 / 1;
+}
+.hero-profile-portrait {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  border-radius: 50% !important;
+}
+.hero-photo-showcase .tech-orbit-ring { border-radius: 50%; }
+
+/* Use the known-good HD portrait in the lower About section too. */
+.about-layout > img {
+  width: min(100%, 360px);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+  border: 2px solid rgba(110, 190, 255, .42);
+  box-shadow: 0 18px 55px rgba(0,0,0,.34), 0 0 0 10px rgba(90,150,255,.06);
+  justify-self: center;
+}
+
+/* Dark palette variants. */
+html[data-auto-theme="cyan"] {
+  --accent-primary:#36dfff; --accent-secondary:#579cff; --accent-tertiary:#655bff;
+  --accent-glow:rgba(54,223,255,.42);
+  --accent-gradient:linear-gradient(120deg,#36dfff,#579cff 52%,#655bff);
+  --accent-surface:rgba(54,223,255,.10); --accent-border:rgba(54,223,255,.30);
+}
+html[data-auto-theme="violet"] {
+  --accent-primary:#c59aff; --accent-secondary:#8b8cff; --accent-tertiary:#f08bd5;
+  --accent-glow:rgba(197,154,255,.42);
+  --accent-gradient:linear-gradient(120deg,#c59aff,#8b8cff 52%,#f08bd5);
+  --accent-surface:rgba(197,154,255,.10); --accent-border:rgba(197,154,255,.30);
+}
+html[data-auto-theme="emerald"] {
+  --accent-primary:#55e6b0; --accent-secondary:#39c9d9; --accent-tertiary:#a4dc75;
+  --accent-glow:rgba(85,230,176,.4);
+  --accent-gradient:linear-gradient(120deg,#55e6b0,#39c9d9 52%,#a4dc75);
+  --accent-surface:rgba(85,230,176,.10); --accent-border:rgba(85,230,176,.30);
+}
+html[data-auto-theme="amber"] {
+  --accent-primary:#ffd078; --accent-secondary:#ff9d68; --accent-tertiary:#f17878;
+  --accent-glow:rgba(255,208,120,.4);
+  --accent-gradient:linear-gradient(120deg,#ffd078,#ff9d68 52%,#f17878);
+  --accent-surface:rgba(255,208,120,.10); --accent-border:rgba(255,208,120,.30);
+}
+html[data-auto-theme="rose"] {
+  --accent-primary:#ff91b7; --accent-secondary:#ec79aa; --accent-tertiary:#b78cff;
+  --accent-glow:rgba(255,145,183,.4);
+  --accent-gradient:linear-gradient(120deg,#ff91b7,#ec79aa 52%,#b78cff);
+  --accent-surface:rgba(255,145,183,.10); --accent-border:rgba(255,145,183,.30);
+}
+
+/* Apply changing accent colors to the key interface details. */
+html[data-auto-theme] .gradient-text { background:var(--accent-gradient)!important; }
+html[data-auto-theme] .hero-photo-frame {
+  border-color:var(--accent-primary)!important;
+  box-shadow:0 0 0 9px var(--accent-surface),0 0 75px var(--accent-glow),0 28px 75px rgba(0,0,0,.38)!important;
+}
+html[data-auto-theme] .about-layout > img { border-color:var(--accent-primary); box-shadow:0 18px 55px rgba(0,0,0,.34),0 0 0 10px var(--accent-surface); }
+html[data-auto-theme] .glass-card, html[data-auto-theme] .project-card,
+html[data-auto-theme] .service-card, html[data-auto-theme] .focus-card,
+html[data-auto-theme] .cert-card, html[data-auto-theme] .tech-layer-group {
+  border-color:var(--accent-border)!important;
+}
+html[data-auto-theme] .section-badge { color:var(--accent-primary)!important; border-color:var(--accent-border)!important; }
+html[data-auto-theme] .typewriter-text, html[data-auto-theme] .code-bracket,
+html[data-auto-theme] .hero-description strong { color:var(--accent-primary)!important; }
+html[data-auto-theme] .btn-primary { background:var(--accent-gradient)!important; }
+
+/* Warm cream light theme — deliberately last in the automatic rotation. */
+html[data-auto-theme="cream"], html[data-auto-theme="cream"] body {
+  color-scheme:light;
+  --bg-main:#f7f1e6; --bg-secondary:#efe5d4;
+  --bg-card:rgba(255,252,245,.90); --bg-card-hover:#fffdf8;
+  --text-primary:#29251f; --text-secondary:#665d51; --text-muted:#8a7f70;
+  --accent-primary:#a66b3f; --accent-secondary:#c18a59; --accent-tertiary:#71816c;
+  --accent-glow:rgba(166,107,63,.22);
+  --accent-gradient:linear-gradient(120deg,#a66b3f,#c18a59 55%,#71816c);
+  --accent-surface:rgba(166,107,63,.10); --accent-border:rgba(166,107,63,.28);
+  background-color:#f7f1e6!important;
+  color:#29251f!important;
+}
+html[data-auto-theme="cream"] body {
+  background-image:
+    radial-gradient(rgba(132,103,70,.07) 1px,transparent 1px),
+    radial-gradient(ellipse 80% 48% at 50% -8%,rgba(210,177,133,.32),transparent 70%),
+    radial-gradient(ellipse 55% 50% at 100% 35%,rgba(169,184,151,.18),transparent 72%),
+    linear-gradient(145deg,#f7f1e6,#efe5d4 58%,#f8f3e9)!important;
+  background-size:34px 34px,180% 180%,180% 180%,100% 100%!important;
+  animation:creamBackground 30s ease-in-out infinite alternate!important;
+}
+@keyframes creamBackground {
+  from { background-position:0 0,0% 0%,100% 0%,0 0; }
+  to { background-position:0 0,100% 80%,0% 100%,0 0; }
+}
+html[data-auto-theme="cream"] .site-header,
+html[data-auto-theme="cream"] .site-header.scrolled {
+  background:rgba(250,245,235,.90)!important;
+  border-bottom:1px solid rgba(166,107,63,.18)!important;
+  box-shadow:0 8px 28px rgba(80,60,38,.08)!important;
+}
+html[data-auto-theme="cream"] .logo,
+html[data-auto-theme="cream"] .nav-link,
+html[data-auto-theme="cream"] .hero-title,
+html[data-auto-theme="cream"] .hero-greeting-line,
+html[data-auto-theme="cream"] .section-title,
+html[data-auto-theme="cream"] .project-title,
+html[data-auto-theme="cream"] .service-card h3,
+html[data-auto-theme="cream"] .focus-card-title,
+html[data-auto-theme="cream"] .cert-title,
+html[data-auto-theme="cream"] .contact-card-title { color:#29251f!important; }
+html[data-auto-theme="cream"] .hero-description,
+html[data-auto-theme="cream"] .section-desc,
+html[data-auto-theme="cream"] .about-layout p,
+html[data-auto-theme="cream"] .project-tagline,
+html[data-auto-theme="cream"] .service-card p,
+html[data-auto-theme="cream"] .cert-desc { color:#665d51!important; }
+html[data-auto-theme="cream"] .glass-card,
+html[data-auto-theme="cream"] .project-card,
+html[data-auto-theme="cream"] .service-card,
+html[data-auto-theme="cream"] .focus-card,
+html[data-auto-theme="cream"] .cert-card,
+html[data-auto-theme="cream"] .contact-info-card,
+html[data-auto-theme="cream"] .contact-form-card,
+html[data-auto-theme="cream"] .tech-layer-group {
+  background:rgba(255,252,245,.88)!important;
+  border-color:rgba(166,107,63,.22)!important;
+  box-shadow:0 12px 34px rgba(83,63,42,.09)!important;
+  color:#29251f!important;
+}
+html[data-auto-theme="cream"] .hero-photo-badge {
+  background:rgba(255,250,240,.94)!important;
+  color:#514332!important; border-color:rgba(166,107,63,.28)!important;
+}
+html[data-auto-theme="cream"] .hero-photo-frame {
+  border-color:#b98255!important;
+  box-shadow:0 0 0 9px rgba(166,107,63,.08),0 0 55px rgba(166,107,63,.16),0 22px 55px rgba(83,63,42,.14)!important;
+}
+html[data-auto-theme="cream"] .form-input,
+html[data-auto-theme="cream"] .form-textarea {
+  background:#fffdf8!important;color:#29251f!important;border-color:rgba(166,107,63,.30)!important;
+}
+html[data-auto-theme="cream"] .site-footer {
+  background:rgba(239,229,212,.92)!important;color:#514332!important;border-color:rgba(166,107,63,.2)!important;
+}
+html[data-auto-theme="cream"] .btn-secondary {
+  background:#fffaf0!important;color:#514332!important;border-color:rgba(166,107,63,.3)!important;
+}
+@media (max-width:640px) {
+  .about-layout > img { width:min(78vw,280px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html,body,.glass-card,.hero-photo-frame,.about-layout > img { transition-duration:.01ms!important; }
+}
