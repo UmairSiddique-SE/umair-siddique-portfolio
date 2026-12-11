@@ -14,6 +14,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initAutoThemeCycle();
   initParticleCanvas();
   initTypewriter();
   initDynamicContent();
@@ -24,6 +25,29 @@ document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add("motion-ready");
   initContactAndTools();
 });
+
+
+/* ==========================================================================
+   Automatic accent palette: five rich dark palettes + warm cream light mode
+   ========================================================================== */
+function initAutoThemeCycle() {
+  const root = document.documentElement;
+  const themes = [
+    { name: 'cyan', duration: 9000 },
+    { name: 'violet', duration: 9000 },
+    { name: 'emerald', duration: 9000 },
+    { name: 'amber', duration: 9000 },
+    { name: 'rose', duration: 9000 },
+    { name: 'cream', duration: 12000 }
+  ];
+  let index = 0;
+  const applyTheme = () => {
+    root.dataset.autoTheme = themes[index].name;
+    index = (index + 1) % themes.length;
+    window.setTimeout(applyTheme, themes[(index + themes.length - 1) % themes.length].duration);
+  };
+  applyTheme();
+}
 
 /* ==========================================================================
    1. Ambient Particle Canvas with Mouse Interactivity
